@@ -1,203 +1,352 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kapta Capital — Business Funding Connections</title>
-<meta name="description" content="Kapta Capital connects South Florida small business owners with funding partners. Not a lender. Capture the capital to grow.">
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kapta Capital — Business Funding Connections | South Florida</title>
+<meta name="description" content="Kapta Capital connects South Florida small businesses with funding options through partners. Not a lender. No upfront fee. EN/PT/ES.">
+<link rel="icon" href="logo.jpg"><link rel="preload" as="image" href="hero.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#07182e;--emerald:#0fa36b;--emerald2:#14c98a;--gold:#d4a437;--gold2:#f0c75e;--muted:#b9c7d8;--card:#0d2a4a;--line:rgba(212,164,55,.35)}
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--navy);color:#fff;line-height:1.6}
-a{color:var(--gold2)}
-header{position:sticky;top:0;z-index:50;background:rgba(7,24,46,.96);border-bottom:1px solid var(--line)}
-.nav{max-width:1120px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 1rem;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:#fff}
-.kmark{width:46px;height:46px;border-radius:12px;background:linear-gradient(145deg,var(--emerald),#065f3d);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:1.7rem;font-weight:900;position:relative}
-.kmark:after{content:"";position:absolute;right:5px;top:5px;width:9px;height:9px;border-radius:50%;background:var(--gold2)}
-.brand-name{font-size:1.35rem;font-weight:900;letter-spacing:.06em;line-height:1}.brand-sub{font-size:.68rem;letter-spacing:.28em;color:var(--gold2);font-weight:700}
-.nav-links{display:flex;gap:1.1rem;flex-wrap:wrap}.nav-links a{color:var(--muted);text-decoration:none}.nav-links a:hover{color:#fff}
-.lang{display:flex;gap:.35rem}.lang button{background:transparent;border:1px solid var(--line);color:var(--muted);padding:.35rem .7rem;border-radius:999px;cursor:pointer;font-weight:700}
-.lang button.active{background:var(--gold);color:var(--navy)}
-.wrap{max-width:1120px;margin:auto;padding:0 1rem}
-.hero{padding:4.5rem 0 3.5rem;background:radial-gradient(900px 420px at 80% -10%,rgba(20,201,138,.28),transparent 60%),radial-gradient(700px 380px at 10% 110%,rgba(212,164,55,.2),transparent 60%)}
-.hero-cols{display:grid;grid-template-columns:1.35fr .85fr;gap:2.2rem;align-items:center}@media(max-width:820px){.hero-cols{grid-template-columns:1fr}}
-.eyebrow{color:var(--emerald2);font-weight:800;letter-spacing:.22em;font-size:.8rem;text-transform:uppercase}
-h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.08;margin:.7rem 0 1rem;font-weight:900}h1 .gold{color:var(--gold2)}h1 .green{color:var(--emerald2)}
-.lead{font-size:1.2rem;color:var(--muted);max-width:720px}.hero-cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.8rem}
-.btn{display:inline-block;padding:.9rem 1.6rem;border-radius:999px;font-weight:800;text-decoration:none;border:2px solid var(--gold);cursor:pointer;font-size:1rem}
-.btn-primary{background:linear-gradient(145deg,var(--gold2),var(--gold));color:var(--navy)}.btn-ghost{background:transparent;color:#fff}
-.hero-note{margin-top:1.2rem;color:var(--muted);max-width:720px}
-.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:2.5rem}
-.trust div{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:1rem}.trust strong{color:var(--gold2);display:block}
-section{padding:3.5rem 0}h2{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:900;margin-bottom:.6rem}
-.section-lead{color:var(--muted);max-width:760px;margin-bottom:2rem;font-size:1.05rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.1rem}
-.card{background:var(--card);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:1.4rem}.card .icon{font-size:1.9rem}.card p,.step p{color:var(--muted)}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.1rem}
-.step{background:var(--card);border-radius:16px;padding:1.6rem;border-top:4px solid var(--emerald)}
-.num{width:44px;height:44px;border-radius:50%;background:var(--gold);color:var(--navy);font-weight:900;font-size:1.3rem;display:flex;align-items:center;justify-content:center;margin-bottom:1rem}
-.warn{background:#3a2405;border:1px solid var(--gold);border-radius:16px;padding:1.5rem;margin-top:1.4rem}.warn h3{color:var(--gold2)}.warn p{color:#f3e3bd}
-.checklist{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:1.6rem}
-.checklist li{margin:.55rem 0 .55rem 1.3rem;color:var(--muted)}
-form{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.8rem;max-width:760px}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}@media(max-width:640px){.form-grid{grid-template-columns:1fr}}
-label{display:block;font-weight:700;font-size:.92rem;margin-bottom:.35rem}
-input,select,textarea{width:100%;padding:.8rem .9rem;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:#081f3a;color:#fff;font-size:1rem}
-.full{grid-column:1/-1}.consent{display:flex;gap:.7rem;background:rgba(255,255,255,.05);border-radius:12px;padding:1rem}
-.consent input{width:auto;margin-top:.3rem;transform:scale(1.25)}.consent label{font-weight:400;color:var(--muted)}
-.form-note{color:var(--muted);font-size:.92rem;margin-top:1rem}
-footer{background:#04101f;border-top:1px solid var(--line);padding:3rem 0 2.5rem}
-footer h3{color:var(--gold2);margin:1.6rem 0 .5rem}footer p,footer li{color:var(--muted);font-size:.92rem}footer ul{margin-left:1.2rem}
-.logo-img{max-width:340px;width:100%;border-radius:18px;border:1px solid var(--line)}
-</style>
-</head>
-<body>
-<header><div class="nav">
-<a class="brand" href="#top"><span class="kmark">K</span><span><span class="brand-name">KAPTA</span><br><span class="brand-sub">CAPITAL</span></span></a>
-<nav class="nav-links">
-<a href="#who" data-i18n="navWho">Who we help</a><a href="#how" data-i18n="navHow">How it works</a>
-<a href="#options" data-i18n="navOptions">Funding options</a><a href="#check" data-i18n="navCheck">Check an offer</a>
-<a href="#interest" data-i18n="navInterest">Express interest</a></nav>
-<div class="lang"><button type="button" data-lang="en" class="active">EN</button><button type="button" data-lang="pt">PT</button><button type="button" data-lang="es">ES</button></div>
-</div></header>
-
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{font-family:Inter,system-ui,sans-serif;background:#04101f;color:#eef4f8;line-height:1.65;overflow-x:hidden}
+:root{--gold:#d9a93f;--gold2:#f3d27a;--green:#19c37d;--line:rgba(255,255,255,.13);--mut:#b9c7d4}
+a{color:inherit}.wrap{max-width:1180px;margin:auto;padding:0 22px}
+nav{position:fixed;inset:0 0 auto;z-index:50;backdrop-filter:blur(16px);background:linear-gradient(180deg,rgba(3,12,24,.9),rgba(3,12,24,.55));border-bottom:1px solid var(--line)}
+.navin{max-width:1180px;margin:auto;padding:12px 22px;display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;letter-spacing:.14em}.brand img{width:44px;height:44px;border-radius:12px;object-fit:cover;border:1px solid rgba(217,169,63,.5)}
+.brand small{display:block;letter-spacing:.22em;color:var(--gold2);font-size:9px}
+.links{margin-left:auto;display:flex;gap:20px;font-size:14px;font-weight:600}.links a{text-decoration:none;color:#dbe6ef}.links a:hover{color:var(--gold2)}
+.lang{display:flex;gap:6px;margin-left:auto}.links+.lang{margin-left:0}
+.lang button{background:transparent;color:#dbe6ef;border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-weight:700;cursor:pointer}.lang button.on{background:var(--gold);color:#171106;border-color:var(--gold)}
+.hero{min-height:100svh;display:flex;align-items:center;position:relative;padding:130px 0 80px;background:url('hero.webp') center/cover no-repeat}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(2,10,20,.93),rgba(2,10,20,.72) 45%,rgba(2,10,20,.1) 80%),linear-gradient(0deg,#04101f,transparent 30%)}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.eyebrow{display:inline-block;padding:8px 14px;border:1px solid rgba(243,210,122,.45);border-radius:999px;background:rgba(4,16,31,.55);backdrop-filter:blur(10px);color:var(--gold2);font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+h1{font-family:Fraunces,serif;font-weight:650;font-size:clamp(52px,8.4vw,104px);line-height:.98;max-width:780px;margin:26px 0 22px;text-shadow:0 8px 40px rgba(0,0,0,.5)}
+h1 .gold{background:linear-gradient(100deg,#b9821e,var(--gold2),#fff0bd);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 .green{color:#35e39a}.lead{font-size:clamp(17px,2.2vw,21px);color:#e2ecf3;max-width:650px}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin:32px 0 18px}
+.btn{display:inline-block;padding:16px 28px;border-radius:999px;font-weight:800;text-decoration:none;transition:.25s}
+.btn.gold{background:linear-gradient(100deg,#c9932b,var(--gold2));color:#1a1204;box-shadow:0 14px 38px rgba(217,169,63,.35)}
+.btn.glass{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(12px)}
+.btn:hover{transform:translateY(-2px)}.heroNote{font-size:13.5px;color:#cfdce7;max-width:640px}
+.trust{position:relative;z-index:3;margin-top:-36px}.trustGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tcard{background:rgba(8,25,44,.74);border:1px solid var(--line);border-radius:20px;padding:22px;backdrop-filter:blur(16px);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.tcard b{font-family:Fraunces,serif;font-size:25px;color:var(--gold2);display:block;line-height:1.15}.tcard span{color:var(--mut);font-size:14px}
+section{padding:96px 0}.kicker{color:var(--gold2);font-size:12px;font-weight:800;letter-spacing:.24em;text-transform:uppercase}
+h2{font-family:Fraunces,serif;font-size:clamp(34px,5vw,56px);line-height:1.08;margin:12px 0 16px;max-width:840px}
+.slead{color:var(--mut);font-size:18px;max-width:780px;margin-bottom:40px}
+.grid{display:grid;gap:18px}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.028));border:1px solid var(--line);border-radius:24px;padding:28px;transition:.3s}
+.card:hover{transform:translateY(-5px);border-color:rgba(243,210,122,.45);box-shadow:0 26px 60px rgba(0,0,0,.35)}
+.icon{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:27px;background:linear-gradient(145deg,rgba(25,195,125,.22),rgba(217,169,63,.22));border:1px solid rgba(243,210,122,.35);margin-bottom:18px}
+.card h3{font-size:20px;margin-bottom:9px}.card p,.card li{color:var(--mut);font-size:15.5px}.card ul{padding-left:19px;display:grid;gap:7px}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#0b1a12;background:linear-gradient(100deg,#35e39a,var(--gold2));padding:5px 10px;border-radius:999px;margin-bottom:14px}
+.tag.warn{background:linear-gradient(100deg,#ff9d5c,#ffd27a)}
+.stepNum{font-family:Fraunces,serif;font-size:54px;color:transparent;-webkit-text-stroke:1.5px var(--gold);line-height:1;margin-bottom:16px}
+.calc{background:linear-gradient(150deg,rgba(25,195,125,.13),rgba(217,169,63,.1) 55%,rgba(255,255,255,.04));border:1px solid rgba(243,210,122,.35);border-radius:30px;padding:36px;display:grid;grid-template-columns:1fr 1fr;gap:36px;box-shadow:0 34px 90px rgba(0,0,0,.4)}
+label{font-size:13px;font-weight:700;color:#dbe6ef;display:block;margin:16px 0 7px}
+input,select{width:100%;padding:15px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(3,12,24,.72);color:#fff;font-size:17px;font-family:inherit}
+input:focus,select:focus{outline:2px solid var(--gold)}
+.result{background:rgba(3,12,24,.66);border:1px solid var(--line);border-radius:22px;padding:26px;align-self:start}
+.rrow{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px dashed rgba(255,255,255,.14);font-size:15px;color:var(--mut)}
+.rrow b{color:#fff;font-size:17px;text-align:right}
+.warnBox{margin-top:18px;padding:16px;border-radius:16px;background:rgba(255,157,92,.13);border:1px solid rgba(255,157,92,.45);color:#ffe2c7;font-size:14.5px}
+.faq{display:grid;gap:12px;max-width:880px}
+details{background:rgba(255,255,255,.055);border:1px solid var(--line);border-radius:18px;padding:20px 24px}
+summary{cursor:pointer;font-weight:700;font-size:17px}details p{color:var(--mut);margin-top:11px}
+.contact{background:radial-gradient(700px 380px at 20% 0%,rgba(25,195,125,.2),transparent),radial-gradient(700px 380px at 85% 100%,rgba(217,169,63,.2),transparent),#07182c;border-top:1px solid var(--line)}
+.checklist{display:grid;gap:11px;padding:0}.checklist li{color:var(--mut);list-style:none;padding-left:32px;position:relative}
+.checklist li:before{content:"✓";position:absolute;left:0;color:#35e39a;font-weight:900}
+.never{border-color:rgba(255,120,120,.5)!important;background:rgba(255,90,90,.08)!important}
+footer{padding:52px 0 64px;border-top:1px solid var(--line);color:var(--mut);font-size:13.5px}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}.reveal.in{opacity:1;transform:none}
+@media(max-width:900px){.links{display:none}.trustGrid,.g4{grid-template-columns:repeat(2,1fr)}.g3,.g2,.calc{grid-template-columns:1fr}section{padding:68px 0}}
+@media(max-width:540px){.trustGrid,.g4{grid-template-columns:1fr}.hero{padding-top:112px}.brand span{font-size:13px}.calc{padding:24px}}
+</style></head><body>
+<nav><div class="navin">
+<a class="brand" href="#top"><img src="logo.jpg" alt="Kapta Capital"><span>KAPTA CAPITAL<small>BUSINESS FUNDING CONNECTIONS</small></span></a>
+<div class="links"><a href="#who" data-i="navWho"></a><a href="#how" data-i="navHow"></a><a href="#options" data-i="navOpt"></a><a href="#calc" data-i="navCalc"></a><a href="#faq">FAQ</a><a href="#contact" data-i="navContact"></a></div>
+<div class="lang"><button data-lang="en">EN</button><button data-lang="pt">PT</button><button data-lang="es">ES</button></div>
+</div></nav>
 <main id="top">
-<div class="hero"><div class="wrap hero-cols"><div>
-<div class="eyebrow" data-i18n="eyebrow">Business Funding Connections · South Florida</div>
-<h1><span data-i18n="h1a">Capture the</span> <span class="gold" data-i18n="h1b">capital</span> <span data-i18n="h1c">to</span> <span class="green" data-i18n="h1d">grow.</span></h1>
-<p class="lead" data-i18n="lead">Kapta Capital connects small business owners with funding partners who may offer working capital, term loans, lines of credit, equipment financing, and SBA options through partner lenders. We speak English, Portuguese, and Spanish — and we explain the real cost before you decide anything.</p>
-<div class="hero-cta"><a class="btn btn-primary" href="#interest" data-i18n="cta1">Express interest</a><a class="btn btn-ghost" href="#how" data-i18n="cta2">See how it works</a></div>
-<p class="hero-note" data-i18n="heroNote">Kapta Capital is not a lender. We do not lend money, make credit decisions, or guarantee approval, rates, amounts, or timing. If a partner funds your business, we may earn a commission paid by the partner. We never charge business owners an upfront fee.</p>
-<div class="trust">
-<div><strong data-i18n="t1h">Not a lender</strong><span data-i18n="t1">We introduce you to a funding partner. The partner decides.</span></div>
-<div><strong data-i18n="t2h">No upfront fee</strong><span data-i18n="t2">We never charge you a fee to be introduced.</span></div>
-<div><strong data-i18n="t3h">Your documents stay protected</strong><span data-i18n="t3">Never send us bank statements, SSN, bank logins, or date of birth. Sensitive documents go only into the partner's secure form.</span></div>
-<div><strong data-i18n="t4h">EN · PT · ES</strong><span data-i18n="t4">Real explanations in your language, including the expensive parts.</span></div>
-</div></div>
-<div><img class="logo-img" src="kapta-capital-logo.webp" alt="Kapta Capital logo — Capture the capital to grow"></div>
+<header class="hero"><div class="wrap">
+<div class="eyebrow" data-i="eyebrow"></div>
+<h1><span data-i="h1a"></span> <span class="gold" data-i="h1b"></span> <span data-i="h1c"></span> <span class="green" data-i="h1d"></span></h1>
+<p class="lead" data-i="lead"></p>
+<div class="cta"><a class="btn gold" href="#contact" data-i="cta1"></a><a class="btn glass" href="#calc" data-i="cta2"></a></div>
+<p class="heroNote" data-i="heroNote"></p>
+</div></header>
+<div class="trust wrap"><div class="trustGrid">
+<div class="tcard reveal"><b data-i="t1b"></b><span data-i="t1"></span></div>
+<div class="tcard reveal"><b data-i="t2b"></b><span data-i="t2"></span></div>
+<div class="tcard reveal"><b>EN · PT · ES</b><span data-i="t3"></span></div>
+<div class="tcard reveal"><b data-i="t4b"></b><span data-i="t4"></span></div>
 </div></div>
 
 <section id="who"><div class="wrap">
-<h2 data-i18n="whoH">Who we help</h2>
-<p class="section-lead" data-i18n="whoLead">Built for the owners who build South Florida — especially Brazilian and Spanish-speaking small businesses that banks often overlook. Eligibility is always decided by the funding partner, never by us.</p>
-<div class="grid">
-<div class="card"><div class="icon">🏗️</div><h3 data-i18n="w1h">Contractors &amp; trades</h3><p data-i18n="w1">Materials, payroll, and equipment while you wait to get paid on jobs.</p></div>
-<div class="card"><div class="icon">🏊</div><h3 data-i18n="w2h">Pool companies</h3><p data-i18n="w2">Trucks, chemicals, repairs, and adding routes without draining cash.</p></div>
-<div class="card"><div class="icon">🧹</div><h3 data-i18n="w3h">Cleaning companies</h3><p data-i18n="w3">Supplies, vehicles, and hiring for new contracts.</p></div>
-<div class="card"><div class="icon">🚚</div><h3 data-i18n="w4h">Truck owners &amp; operators</h3><p data-i18n="w4">Repairs, insurance, fuel gaps, and equipment needs.</p></div>
-<div class="card"><div class="icon">🏪</div><h3 data-i18n="w5h">Local small businesses</h3><p data-i18n="w5">Shops, salons, restaurants, and services across South Florida.</p></div>
-<div class="card"><div class="icon">🤝</div><h3 data-i18n="w6h">Owners banks said “not yet”</h3><p data-i18n="w6">We will tell you honestly if waiting and building revenue is the better move.</p></div>
+<div class="kicker" data-i="whoK"></div><h2 data-i="whoH"></h2><p class="slead" data-i="whoLead"></p>
+<div class="grid g4">
+<div class="card reveal"><div class="icon">🏗️</div><h3 data-i="ind1h"></h3><p data-i="ind1"></p></div>
+<div class="card reveal"><div class="icon">🏊</div><h3 data-i="ind2h"></h3><p data-i="ind2"></p></div>
+<div class="card reveal"><div class="icon">✨</div><h3 data-i="ind3h"></h3><p data-i="ind3"></p></div>
+<div class="card reveal"><div class="icon">🚛</div><h3 data-i="ind4h"></h3><p data-i="ind4"></p></div>
 </div></div></section>
 
-<section id="fit"><div class="wrap"><h2 data-i18n="fitH">Who this fits — and who should wait</h2>
-<p class="section-lead" data-i18n="fitLead">Honest fit saves everyone time. Eligibility is always decided by the funding partner, never by us.</p>
-<div class="grid"><div class="card"><h3 data-i18n="fit1h">Usually a better fit</h3><p data-i18n="fit1">Operating business with real revenue; generally 1+ year in business; generally $25,000+/month revenue for many partner programs; clear use for the money; owner willing to review total cost before signing.</p></div>
-<div class="card"><h3 data-i18n="fit2h">Probably not yet</h3><p data-i18n="fit2">Brand-new business with no revenue; revenue too low to carry a payment safely; personal/consumer loan needs; needing guaranteed approval, rate, or date — nobody honest can promise that.</p></div>
-<div class="card"><h3 data-i18n="fit3h">If it is not yet</h3><p data-i18n="fit3">We will tell you plainly. Building revenue, keeping business banking clean, and waiting can be the better move. Expensive funding too early can hurt more than waiting.</p></div></div></div></section>
+<section id="fit" style="padding-top:0"><div class="wrap">
+<div class="kicker" data-i="fitK"></div><h2 data-i="fitH"></h2>
+<div class="grid g2">
+<div class="card reveal"><span class="tag" data-i="fitTag"></span><ul>
+<li data-i="fit1"></li><li data-i="fit2"></li><li data-i="fit3"></li><li data-i="fit4"></li></ul></div>
+<div class="card reveal"><span class="tag warn" data-i="waitTag"></span><ul>
+<li data-i="wait1"></li><li data-i="wait2"></li><li data-i="wait3"></li><li data-i="wait4"></li></ul></div>
+</div></div></section>
 
-<section id="how"><div class="wrap">
-<h2 data-i18n="howH">How it works</h2><p class="section-lead" data-i18n="howLead">Three steps. No pressure, no promises we cannot keep.</p>
-<div class="steps">
-<div class="step"><div class="num">1</div><h3 data-i18n="s1h">Tell us about your business</h3><p data-i18n="s1">Basic info only by email or DM: who you are, what your business does, how long you have been operating, and roughly what you need. No bank statements. No SSN. No bank login.</p></div>
-<div class="step"><div class="num">2</div><h3 data-i18n="s2h">We introduce you to a partner</h3><p data-i18n="s2">With your permission, we share your basic contact and business information with a funding partner. Any sensitive documents go only into that partner's secure application form — never to us by text, email, or WhatsApp.</p></div>
-<div class="step"><div class="num">3</div><h3 data-i18n="s3h">You review the real offer</h3><p data-i18n="s3">The partner decides eligibility and terms. Before you sign anything, review the total amount you will repay, payment size and frequency, fees, and what happens in a slow month. If the math hurts your business, walk away.</p></div>
+<section id="how" style="background:#061426"><div class="wrap">
+<div class="kicker" data-i="howK"></div><h2 data-i="howH"></h2><p class="slead" data-i="howLead"></p>
+<div class="grid g3">
+<div class="card reveal"><div class="stepNum">01</div><h3 data-i="s1h"></h3><p data-i="s1"></p></div>
+<div class="card reveal"><div class="stepNum">02</div><h3 data-i="s2h"></h3><p data-i="s2"></p></div>
+<div class="card reveal"><div class="stepNum">03</div><h3 data-i="s3h"></h3><p data-i="s3"></p></div>
 </div></div></section>
 
 <section id="options"><div class="wrap">
-<h2 data-i18n="optH">Funding options, explained honestly</h2>
-<p class="section-lead" data-i18n="optLead">Products below may be offered by funding partners, subject to eligibility and partner approval. Kapta Capital does not offer or guarantee any of them directly.</p>
-<div class="grid">
-<div class="card"><h3 data-i18n="o1h">Term loan</h3><p data-i18n="o1">A set amount repaid over a set period, usually with regular payments. Easier to budget when the payment and total cost are clear in writing.</p></div>
-<div class="card"><h3 data-i18n="o2h">Business line of credit</h3><p data-i18n="o2">Access to a credit limit you draw from as needed and repay. Useful for gaps between jobs and payments. Watch fees, draw rules, and renewal terms.</p></div>
-<div class="card"><h3 data-i18n="o3h">SBA options via partner lenders</h3><p data-i18n="o3">Government-backed loan programs offered through participating lenders, not by Kapta Capital. They can take longer and require more documentation. You never need an agent to apply for an SBA loan, and any agent compensation must be disclosed under SBA rules.</p></div>
-<div class="card"><h3 data-i18n="o4h">Equipment financing</h3><p data-i18n="o4">Financing tied to a truck, machine, or other equipment. Confirm who owns the equipment during and after the term, and the total cost.</p></div>
-<div class="card"><h3 data-i18n="o5h">Working capital</h3><p data-i18n="o5">Money for payroll, materials, inventory, and operating gaps. The structure matters more than the label — always ask for the total repayment amount.</p></div>
-<div class="card"><h3 data-i18n="o6h">Revenue-based financing</h3><p data-i18n="o6">Repayment tied to revenue or fixed frequent debits. It can be fast to obtain and very expensive. Compare it against every cheaper option first.</p></div>
+<div class="kicker" data-i="optK"></div><h2 data-i="optH"></h2><p class="slead" data-i="optLead"></p>
+<div class="grid g3">
+<div class="card reveal"><div class="icon">🏦</div><h3 data-i="o1h"></h3><p data-i="o1"></p></div>
+<div class="card reveal"><div class="icon">🔁</div><h3 data-i="o2h"></h3><p data-i="o2"></p></div>
+<div class="card reveal"><div class="icon">🧰</div><h3 data-i="o3h"></h3><p data-i="o3"></p></div>
+<div class="card reveal"><div class="icon">🏛️</div><h3 data-i="o4h"></h3><p data-i="o4"></p></div>
+<div class="card reveal"><div class="icon">🧾</div><h3 data-i="o5h"></h3><p data-i="o5"></p></div>
+<div class="card reveal" style="border-color:rgba(255,157,92,.55)"><span class="tag warn" data-i="o6tag"></span><h3 data-i="o6h"></h3><p data-i="o6"></p></div>
+</div></div></section>
+
+<section id="calc" style="background:#061426"><div class="wrap">
+<div class="kicker" data-i="calcK"></div><h2 data-i="calcH"></h2><p class="slead" data-i="calcLead"></p>
+<div class="calc reveal">
+<div>
+<label data-i="cAmt"></label><input id="amt" type="number" min="0" value="50000">
+<label data-i="cTotal"></label><input id="total" type="number" min="0" value="65000">
+<label data-i="cPay"></label><input id="pay" type="number" min="0" value="650">
+<label data-i="cFreq"></label><select id="freq"><option value="daily" data-i="cDaily"></option><option value="weekly" data-i="cWeekly"></option><option value="monthly" data-i="cMonthly"></option></select>
+<label data-i="cSlow"></label><input id="slow" type="number" min="0" value="25000">
 </div>
-<div class="warn"><h3 data-i18n="mcaH">⚠️ Honest warning: merchant cash advances (MCA) can be very expensive</h3>
-<p data-i18n="mca">An MCA is generally a purchase of future receivables, not a traditional loan. Daily or weekly debits, factor-rate pricing, personal guarantees, UCC liens, and renewal offers can trap a business in expensive cycles. We do not push MCAs first. If a partner offers one, ask for the total amount you will pay back, every fee, the debit schedule, and the cost in a slow month — in writing — before signing.</p></div>
-</div></section>
+<div class="result">
+<div class="rrow"><span data-i="rCost"></span><b id="rCost">—</b></div>
+<div class="rrow"><span data-i="rPct"></span><b id="rPct">—</b></div>
+<div class="rrow"><span data-i="rCount"></span><b id="rCount">—</b></div>
+<div class="rrow"><span data-i="rMonthly"></span><b id="rMonthly">—</b></div>
+<div class="rrow"><span data-i="rSlowPct"></span><b id="rSlowPct">—</b></div>
+<div class="warnBox" id="calcWarn"></div>
+<p style="color:var(--mut);font-size:13px;margin-top:14px" data-i="calcNote"></p>
+</div></div></div></section>
 
-<section id="check"><div class="wrap">
-<h2 data-i18n="checkH">Before you sign any offer, check this math</h2>
-<p class="section-lead" data-i18n="checkLead">From any funding company — including a partner we introduce. A good offer survives these questions.</p>
-<div class="checklist"><ul>
-<li data-i18n="c1"><strong>Total payback:</strong> How much do I receive, and how much total will I pay back, including all fees?</li>
-<li data-i18n="c2"><strong>Payment schedule:</strong> How much, how often (daily, weekly, monthly), and for how long?</li>
-<li data-i18n="c3"><strong>Slow-month test:</strong> Can my business still make payroll and rent if revenue drops for 60 days?</li>
-<li data-i18n="c4"><strong>Prepayment:</strong> Is there a discount or penalty for paying early?</li>
-<li data-i18n="c5"><strong>Guarantees and liens:</strong> Am I personally guaranteeing this? Is a UCC lien filed against my business?</li>
-<li data-i18n="c6"><strong>Written disclosure:</strong> Did I receive the provider's written cost disclosure before closing?</li>
-<li data-i18n="c7"><strong>No pressure:</strong> Can I take the documents home and review them in my language before signing?</li>
-</ul></div></div></section>
+<section id="after"><div class="wrap">
+<div class="kicker" data-i="afterK"></div><h2 data-i="afterH"></h2>
+<div class="grid g3">
+<div class="card reveal"><h3 data-i="a1h"></h3><p data-i="a1"></p></div>
+<div class="card reveal"><h3 data-i="a2h"></h3><p data-i="a2"></p></div>
+<div class="card reveal"><h3 data-i="a3h"></h3><p data-i="a3"></p></div>
+</div></div></section>
 
-<section id="after"><div class="wrap"><h2 data-i18n="afterH">What happens after you contact us</h2>
-<div class="grid"><div class="card"><h3 data-i18n="after1h">We reply with fit questions</h3><p data-i18n="after1">Basic business questions only. No bank statements, SSN, bank login, or date of birth — ever, to us.</p></div>
-<div class="card"><h3 data-i18n="after2h">Introduction only with permission</h3><p data-i18n="after2">We do not share your basic information with a funding partner without your consent. We do not sell personal information.</p></div>
-<div class="card"><h3 data-i18n="after3h">Partner decides</h3><p data-i18n="after3">Application, documents, eligibility, offer, and closing happen with the partner through its secure process. We may earn a commission if funded.</p></div></div></div></section>
+<section id="faq" style="padding-top:0"><div class="wrap">
+<div class="kicker">FAQ</div><h2 data-i="faqH"></h2>
+<div class="faq">
+<details class="reveal"><summary data-i="q1"></summary><p data-i="qa1"></p></details>
+<details class="reveal"><summary data-i="q2"></summary><p data-i="qa2"></p></details>
+<details class="reveal"><summary data-i="q3"></summary><p data-i="qa3"></p></details>
+<details class="reveal"><summary data-i="q4"></summary><p data-i="qa4"></p></details>
+<details class="reveal"><summary data-i="q5"></summary><p data-i="qa5"></p></details>
+<details class="reveal"><summary data-i="q6"></summary><p data-i="qa6"></p></details>
+</div></div></section>
 
-<section id="interest"><div class="wrap">
-<h2 data-i18n="formH">Contact — after reading the information above</h2>
-<p class="section-lead" data-i18n="formLead">Email or Instagram DM with only the basic checklist below. This is not a loan application and guarantees no offer. Never send SSN, date of birth, bank login, bank statements, tax returns, or ID documents to Kapta Capital.</p>
-<div class="grid"><div class="card"><h3 data-i18n="includeH">Include this basic info</h3><p data-i18n="include">Your name and business name · City (Florida) · Type of business · Time in business · Approximate monthly revenue range · Amount range and purpose · Preferred language EN/PT/ES</p></div>
-<div class="card"><h3 data-i18n="neverH">Never send us</h3><p data-i18n="never">Do NOT send SSN, date of birth, bank login, bank statements, tax returns, or ID documents by email, DM, text, or WhatsApp. If a partner needs documents, they go only into that partner's secure form.</p></div></div>
-<div style="margin-top:1.6rem"><a class="btn btn-primary" href="mailto:hello@kaptafunding.com?subject=Kapta%20Capital%20-%20funding%20information%20request">hello@kaptafunding.com</a>
-<a class="btn btn-ghost" href="https://www.instagram.com/kaptafunding/" target="_blank" rel="noopener">Instagram @kaptafunding</a></div>
-<p class="form-note" data-i18n="consent">Privacy & consent: by contacting us you agree we may reply about your request. We share basic information with a funding partner only with your permission. We do not sell personal information. Ask us to delete your basic contact information and we will, subject to legal record-keeping.</p>
-</div></section>
+<section id="contact" class="contact"><div class="wrap">
+<div class="kicker" data-i="conK"></div><h2 data-i="conH"></h2><p class="slead" data-i="conLead"></p>
+<div class="grid g2">
+<div class="card reveal"><h3 data-i="conListH"></h3><ul class="checklist" style="margin-top:16px">
+<li data-i="cl1"></li><li data-i="cl2"></li><li data-i="cl3"></li><li data-i="cl4"></li><li data-i="cl5"></li><li data-i="cl6"></li></ul>
+<div class="cta"><a class="btn gold" href="mailto:hello@kaptafunding.com">hello@kaptafunding.com</a>
+<a class="btn glass" href="https://www.instagram.com/kaptafunding" target="_blank" rel="noopener">Instagram @kaptafunding</a></div></div>
+<div class="card never reveal"><h3 data-i="neverH"></h3><p style="margin-top:12px" data-i="never"></p>
+<p style="margin-top:16px" data-i="privacy"></p></div>
+</div></div></section>
 </main>
-
 <footer><div class="wrap">
-<div class="brand"><span class="kmark">K</span><span><span class="brand-name">KAPTA</span><br><span class="brand-sub">CAPITAL</span></span></div>
-<p style="margin-top:.8rem"><strong>Kapta Capital</strong> — Business Funding Connections<br>
-South Florida<br>Email: <a href="mailto:hello@kaptafunding.com">hello@kaptafunding.com</a> · Instagram: <a href="https://www.instagram.com/kaptafunding/">@kaptafunding</a> · <a href="https://kaptafunding.com">kaptafunding.com</a></p>
-
-<h3>Important disclosures (English)</h3><ul>
-<li>Kapta Capital is <strong>not a lender</strong>, bank, or government agency. We are a referral/brokerage connection service: we introduce small business owners to third-party funding partners/providers.</li>
-<li>We may earn a <strong>commission paid by the funding partner</strong> if your business obtains funding. We <strong>never charge business owners an upfront fee</strong> for an introduction.</li>
-<li>Nothing on this site is a promise or guarantee of approval, funding amount, rate, cost, or timing. All eligibility, underwriting, and credit decisions are made solely by the funding partner/provider.</li>
-<li>Merchant cash advances and some revenue-based products can be very expensive and may involve daily/weekly debits, personal guarantees, and UCC liens. Review the provider's written cost disclosure and total repayment amount before signing anything.</li>
-<li>SBA loan programs are offered only through participating SBA lenders, not by Kapta Capital. You do not need an agent to apply for an SBA loan; agent/broker compensation, if any, must be disclosed under SBA rules.</li>
-<li>Never send Kapta Capital your SSN, date of birth, bank login, or bank statements. Sensitive documents, if a partner requests them, go only into that partner's secure application form.</li>
-<li>Privacy: information you submit is used to respond to your request and, with your consent, shared with a funding partner for the purpose described in the consent above. We do not sell personal information. Ask us to delete your basic contact information and we will, subject to legal record-keeping.</li>
-<li>Commercial/business-purpose financing only. Not personal or consumer loans. Subject to approval; terms vary.</li></ul>
-
-<h3>Divulgações importantes (Português)</h3><ul>
-<li>A Kapta Capital <strong>não é um credor/lender</strong>, banco ou órgão do governo. Somos um serviço de conexão/indicação (broker): apresentamos donos de pequenas empresas a parceiros/provedores de financiamento terceiros.</li>
-<li>Podemos receber uma <strong>comissão paga pelo parceiro de financiamento</strong> se a sua empresa obtiver financiamento. <strong>Nunca cobramos taxa antecipada</strong> do dono da empresa pela indicação.</li>
-<li>Nada neste site é promessa ou garantia de aprovação, valor, taxa, custo ou prazo. Todas as decisões de elegibilidade e crédito são tomadas exclusivamente pelo parceiro/provedor de financiamento.</li>
-<li>Merchant cash advances (MCA) e alguns produtos baseados em receita podem ser muito caros e podem envolver débitos diários/semanais, garantia pessoal e gravame UCC. Revise a divulgação escrita de custos do provedor e o valor total a pagar antes de assinar qualquer coisa.</li>
-<li>Programas de empréstimo SBA são oferecidos somente por credores participantes do SBA, não pela Kapta Capital. Você não precisa de um agente para solicitar um empréstimo SBA; qualquer remuneração de agente/broker deve ser divulgada conforme as regras do SBA.</li>
-<li>Nunca envie à Kapta Capital seu SSN, data de nascimento, login bancário ou extratos bancários. Documentos sensíveis, se um parceiro solicitar, vão somente no formulário seguro desse parceiro.</li>
-<li>Privacidade: as informações enviadas são usadas para responder à sua solicitação e, com o seu consentimento, compartilhadas com um parceiro de financiamento para a finalidade descrita acima. Não vendemos informações pessoais. Peça exclusão das suas informações básicas de contato e faremos, respeitando registros legais.</li>
-<li>Somente financiamento comercial/empresarial. Não é empréstimo pessoal. Sujeito a aprovação; condições variam.</li></ul>
-
-<h3>Divulgaciones importantes (Español)</h3><ul>
-<li>Kapta Capital <strong>no es un prestamista/lender</strong>, banco ni agencia gubernamental. Somos un servicio de conexión/referencia (broker): presentamos a dueños de pequeñas empresas con socios/proveedores de financiamiento terceros.</li>
-<li>Podemos ganar una <strong>comisión pagada por el socio de financiamiento</strong> si su negocio obtiene financiamiento. <strong>Nunca cobramos una tarifa por adelantado</strong> al dueño del negocio por la presentación.</li>
-<li>Nada en este sitio es una promesa o garantía de aprobación, monto, tasa, costo o plazo. Todas las decisiones de elegibilidad y crédito las toma únicamente el socio/proveedor de financiamiento.</li>
-<li>Los merchant cash advances (MCA) y algunos productos basados en ingresos pueden ser muy costosos y pueden implicar débitos diarios/semanales, garantías personales y gravámenes UCC. Revise la divulgación escrita de costos del proveedor y el monto total a pagar antes de firmar cualquier cosa.</li>
-<li>Los programas de préstamos SBA se ofrecen solo a través de prestamistas participantes de la SBA, no por Kapta Capital. Usted no necesita un agente para solicitar un préstamo SBA; cualquier compensación de agente/broker debe divulgarse según las reglas de la SBA.</li>
-<li>Nunca envíe a Kapta Capital su SSN, fecha de nacimiento, acceso bancario ni estados de cuenta. Los documentos sensibles, si un socio los solicita, van únicamente en el formulario seguro de ese socio.</li>
-<li>Privacidad: la información enviada se usa para responder a su solicitud y, con su consentimiento, se comparte con un socio de financiamiento para el fin descrito arriba. No vendemos información personal. Pida eliminar su información básica de contacto y lo haremos, sujeto a registros legales.</li>
-<li>Solo financiamiento comercial/empresarial. No préstamos personales. Sujeto a aprobación; condiciones varían.</li></ul>
-
-<p style="margin-top:1.8rem">© Kapta Capital. All rights reserved.</p>
+<p><b style="color:#fff">KAPTA CAPITAL</b> — Business Funding Connections · South Florida · EN/PT/ES</p>
+<p style="margin-top:14px" data-i="foot1"></p>
+<p style="margin-top:10px" data-i="foot2"></p>
+<p style="margin-top:10px">hello@kaptafunding.com · Instagram @kaptafunding</p>
 </div></footer>
-
 <script>
-const I18N={
-en:{fitH:"Who this fits — and who should wait",fitLead:"Honest fit saves everyone time. Eligibility is always decided by the funding partner, never by us.",fit1h:"Usually a better fit",fit1:"Operating business with real revenue; generally 1+ year in business; generally $25,000+/month revenue for many partner programs; clear use for the money; owner willing to review total cost before signing.",fit2h:"Probably not yet",fit2:"Brand-new business with no revenue; revenue too low to carry a payment safely; personal/consumer loan needs; needing guaranteed approval, rate, or date — nobody honest can promise that.",fit3h:"If it is not yet",fit3:"We will tell you plainly. Building revenue, keeping business banking clean, and waiting can be the better move. Expensive funding too early can hurt more than waiting.",afterH:"What happens after you contact us",after1h:"We reply with fit questions",after1:"Basic business questions only. No bank statements, SSN, bank login, or date of birth — ever, to us.",after2h:"Introduction only with permission",after2:"We do not share your basic information with a funding partner without your consent. We do not sell personal information.",after3h:"Partner decides",after3:"Application, documents, eligibility, offer, and closing happen with the partner through its secure process. We may earn a commission if funded.",includeH:"Include this basic info",include:"Your name and business name · City (Florida) · Type of business · Time in business · Approximate monthly revenue range · Amount range and purpose · Preferred language EN/PT/ES",neverH:"Never send us",never:"Do NOT send SSN, date of birth, bank login, bank statements, tax returns, or ID documents by email, DM, text, or WhatsApp. If a partner needs documents, they go only into that partner's secure form.",navWho:"Who we help",navHow:"How it works",navOptions:"Funding options",navCheck:"Check an offer",navInterest:"Contact",eyebrow:"Business Funding Connections · South Florida",h1a:"Capture the",h1b:"capital",h1c:"to",h1d:"grow.",lead:"Kapta Capital connects small business owners with funding partners who may offer working capital, term loans, lines of credit, equipment financing, and SBA options through partner lenders. We speak English, Portuguese, and Spanish — and we explain the real cost before you decide anything.",cta1:"Read, then contact us",cta2:"See how it works",heroNote:"Kapta Capital is not a lender. We do not lend money, make credit decisions, or guarantee approval, rates, amounts, or timing. If a partner funds your business, we may earn a commission paid by the partner. We never charge business owners an upfront fee.",t1h:"Not a lender",t1:"We introduce you to a funding partner. The partner decides.",t2h:"No upfront fee",t2:"We never charge you a fee to be introduced.",t3h:"Your documents stay protected",t3:"Never send us bank statements, SSN, bank logins, or date of birth. Sensitive documents go only into the partner's secure form.",t4h:"EN · PT · ES",t4:"Real explanations in your language, including the expensive parts.",whoH:"Who we help",whoLead:"Built for the owners who build South Florida — especially Brazilian and Spanish-speaking small businesses that banks often overlook. Eligibility is always decided by the funding partner, never by us.",w1h:"Contractors & trades",w1:"Materials, payroll, and equipment while you wait to get paid on jobs.",w2h:"Pool companies",w2:"Trucks, chemicals, repairs, and adding routes without draining cash.",w3h:"Cleaning companies",w3:"Supplies, vehicles, and hiring for new contracts.",w4h:"Truck owners & operators",w4:"Repairs, insurance, fuel gaps, and equipment needs.",w5h:"Local small businesses",w5:"Shops, salons, restaurants, and services across South Florida.",w6h:"Owners banks said “not yet”",w6:"We will tell you honestly if waiting and building revenue is the better move.",howH:"How it works",howLead:"Full information first.  No pressure, no promises we cannot keep.",s1h:"Tell us about your business",s1:"Basic info only by email or DM: who you are, what your business does, how long you have been operating, and roughly what you need. No bank statements. No SSN. No bank login.",s2h:"We introduce you to a partner",s2:"With your permission, we share your basic contact and business information with a funding partner. Any sensitive documents go only into that partner's secure application form — never to us by text, email, or WhatsApp.",s3h:"You review the real offer",s3:"The partner decides eligibility and terms. Before you sign anything, review the total amount you will repay, payment size and frequency, fees, and what happens in a slow month. If the math hurts your business, walk away.",optH:"Funding options, explained honestly",optLead:"Products below may be offered by funding partners, subject to eligibility and partner approval. Kapta Capital does not offer or guarantee any of them directly.",o1h:"Term loan",o1:"A set amount repaid over a set period, usually with regular payments. Easier to budget when the payment and total cost are clear in writing.",o2h:"Business line of credit",o2:"Access to a credit limit you draw from as needed and repay. Useful for gaps between jobs and payments. Watch fees, draw rules, and renewal terms.",o3h:"SBA options via partner lenders",o3:"Government-backed loan programs offered through participating lenders, not by Kapta Capital. They can take longer and require more documentation. You never need an agent to apply for an SBA loan, and any agent compensation must be disclosed under SBA rules.",o4h:"Equipment financing",o4:"Financing tied to a truck, machine, or other equipment. Confirm who owns the equipment during and after the term, and the total cost.",o5h:"Working capital",o5:"Money for payroll, materials, inventory, and operating gaps. The structure matters more than the label — always ask for the total repayment amount.",o6h:"Revenue-based financing",o6:"Repayment tied to revenue or fixed frequent debits. It can be fast to obtain and very expensive. Compare it against every cheaper option first.",mcaH:"⚠️ Honest warning: merchant cash advances (MCA) can be very expensive",mca:"An MCA is generally a purchase of future receivables, not a traditional loan. Daily or weekly debits, factor-rate pricing, personal guarantees, UCC liens, and renewal offers can trap a business in expensive cycles. We do not push MCAs first. If a partner offers one, ask for the total amount you will pay back, every fee, the debit schedule, and the cost in a slow month — in writing — before signing.",checkH:"Before you sign any offer, check this math",checkLead:"From any funding company — including a partner we introduce. A good offer survives these questions.",c1:"<strong>Total payback:</strong> How much do I receive, and how much total will I pay back, including all fees?",c2:"<strong>Payment schedule:</strong> How much, how often (daily, weekly, monthly), and for how long?",c3:"<strong>Slow-month test:</strong> Can my business still make payroll and rent if revenue drops for 60 days?",c4:"<strong>Prepayment:</strong> Is there a discount or penalty for paying early?",c5:"<strong>Guarantees and liens:</strong> Am I personally guaranteeing this? Is a UCC lien filed against my business?",c6:"<strong>Written disclosure:</strong> Did I receive the provider's written cost disclosure before closing?",c7:"<strong>No pressure:</strong> Can I take the documents home and review them in my language before signing?",formH:"Contact — after reading the information above",formLead:"Email or Instagram DM with only the basic checklist below. This is not a loan application and guarantees no offer. Never send SSN, date of birth, bank login, bank statements, tax returns, or ID documents to Kapta Capital.",fName:"Your name *",fBusiness:"Business name *",fPhone:"Phone *",fEmail:"Email *",fCity:"City (Florida) *",fType:"Type of business",optSelect:"Select…",optSelect2:"Select…",optSelect3:"Select…",optSelect4:"Select…",bt1:"Contractor / trades",bt2:"Pool company",bt3:"Cleaning company",bt4:"Trucking / owner-operator",bt5:"Restaurant / food",bt6:"Retail / shop",bt7:"Other small business",fTime:"Time in business *",tb1:"Less than 6 months",tb2:"6–12 months",tb3:"1–2 years",tb4:"2+ years",fRevenue:"Approximate monthly revenue *",rv1:"Under $10,000",rv2:"$10,000 – $24,999",rv3:"$25,000 – $49,999",rv4:"$50,000 – $99,999",rv5:"$100,000+",fAmount:"Amount you are considering *",am1:"Under $10,000",am2:"$10,000 – $24,999",am3:"$25,000 – $49,999",am4:"$50,000 – $99,999",am5:"$100,000+",am6:"Not sure yet",fLang:"Preferred language",fPurpose:"What would the money be used for?",consent:"Privacy & consent: by contacting us you agree we may reply about your request. We share basic information with a funding partner only with your permission. We do not sell personal information. Ask us to delete your basic contact information and we will, subject to legal record-keeping.",submit:"Submit interest",formNote:"Submitting this form is not a loan application and does not guarantee any offer. A funding partner makes all eligibility and credit decisions.",footPhone:"Phone"},
-pt:{fitH:"Para quem faz sentido — e quem deve esperar",fitLead:"Elegibilidade é sempre decidida pelo parceiro, nunca por nós.",fit1h:"Geralmente melhor encaixe",fit1:"Empresa operando com receita real; geralmente 1+ ano de empresa; geralmente $25,000+/mês de receita em muitos programas; uso claro do dinheiro; dono disposto a revisar custo total antes de assinar.",fit2h:"Provavelmente ainda não",fit2:"Empresa nova sem receita; receita baixa demais para pagamento seguro; empréstimo pessoal; precisar de aprovação, taxa ou data garantida — ninguém honesto promete isso.",fit3h:"Se ainda não é o momento",fit3:"Diremos com clareza. Aumentar receita, manter banco da empresa organizado e esperar pode ser melhor. Financiamento caro cedo demais pode prejudicar mais que esperar.",afterH:"O que acontece depois do contato",after1h:"Respondemos com perguntas de encaixe",after1:"Só perguntas básicas. Sem extratos, SSN, login bancário ou data de nascimento — nunca para nós.",after2h:"Indicação só com permissão",after2:"Não compartilhamos suas informações básicas com parceiro sem consentimento. Não vendemos informações pessoais.",after3h:"Quem decide é o parceiro",after3:"Solicitação, documentos, elegibilidade, oferta e fechamento são com o parceiro, pelo processo seguro dele. Podemos receber comissão se financiar.",includeH:"Envie só isto",include:"Seu nome e nome da empresa · Cidade (Flórida) · Tipo de empresa · Tempo de empresa · Faixa de receita mensal · Faixa de valor e finalidade · Idioma EN/PT/ES",neverH:"Nunca nos envie",never:"NÃO envie SSN, data de nascimento, login bancário, extratos, impostos ou documentos por e-mail, DM, mensagem ou WhatsApp. Se o parceiro precisar, vai somente no formulário seguro dele.",navWho:"Quem ajudamos",navHow:"Como funciona",navOptions:"Opções de financiamento",navCheck:"Avalie uma oferta",navInterest:"Contato",eyebrow:"Business Funding Connections · Sul da Flórida",h1a:"Capture o",h1b:"capital",h1c:"para",h1d:"crescer.",lead:"A Kapta Capital conecta donos de pequenas empresas a parceiros de financiamento que podem oferecer capital de giro, empréstimos a prazo, linhas de crédito, financiamento de equipamentos e opções SBA por meio de credores parceiros. Falamos inglês, português e espanhol — e explicamos o custo real antes de você decidir qualquer coisa.",cta1:"Leia, depois fale conosco",cta2:"Veja como funciona",heroNote:"A Kapta Capital não é um credor/lender. Não emprestamos dinheiro, não tomamos decisões de crédito e não garantimos aprovação, taxas, valores ou prazos. Se um parceiro financiar sua empresa, podemos receber uma comissão paga pelo parceiro. Nunca cobramos taxa antecipada do dono da empresa.",t1h:"Não somos lender",t1:"Apresentamos você a um parceiro de financiamento. Quem decide é o parceiro.",t2h:"Sem taxa antecipada",t2:"Nunca cobramos taxa para fazer a indicação.",t3h:"Seus documentos protegidos",t3:"Nunca nos envie extratos bancários, SSN, login bancário ou data de nascimento. Documentos sensíveis vão somente no formulário seguro do parceiro.",t4h:"EN · PT · ES",t4:"Explicações reais no seu idioma, incluindo as partes caras.",whoH:"Quem ajudamos",whoLead:"Feito para os donos que constroem o sul da Flórida — especialmente pequenas empresas brasileiras e de língua espanhola que os bancos costumam ignorar. A elegibilidade é sempre decidida pelo parceiro de financiamento, nunca por nós.",w1h:"Empreiteiros e trades",w1:"Materiais, folha de pagamento e equipamentos enquanto você espera receber pelos serviços.",w2h:"Empresas de piscina",w2:"Caminhões, produtos químicos, reparos e novas rotas sem esvaziar o caixa.",w3h:"Empresas de limpeza",w3:"Suprimentos, veículos e contratação para novos contratos.",w4h:"Donos de caminhão",w4:"Reparos, seguro, combustível e necessidades de equipamento.",w5h:"Pequenas empresas locais",w5:"Lojas, salões, restaurantes e serviços em todo o sul da Flórida.",w6h:"Donos que ouviram “ainda não” do banco",w6:"Diremos com honestidade se esperar e aumentar a receita é a melhor decisão.",howH:"Como funciona",howLead:"Informação completa primeiro.  Sem pressão, sem promessas que não podemos cumprir.",s1h:"Conte sobre sua empresa",s1:"Informações básicas por e-mail ou DM: quem você é, o que sua empresa faz, há quanto tempo opera e aproximadamente do que precisa. Sem extratos bancários. Sem SSN. Sem login bancário.",s2h:"Apresentamos você a um parceiro",s2:"Com sua permissão, compartilhamos suas informações básicas de contato e da empresa com um parceiro de financiamento. Documentos sensíveis vão somente no formulário seguro desse parceiro — nunca para nós por mensagem, e-mail ou WhatsApp.",s3h:"Você avalia a oferta real",s3:"O parceiro decide elegibilidade e condições. Antes de assinar qualquer coisa, revise o valor total a pagar, tamanho e frequência dos pagamentos, taxas e o que acontece em um mês fraco. Se a conta prejudica sua empresa, não aceite.",optH:"Opções de financiamento, explicadas com honestidade",optLead:"Os produtos abaixo podem ser oferecidos por parceiros de financiamento, sujeitos a elegibilidade e aprovação do parceiro. A Kapta Capital não oferece nem garante nenhum deles diretamente.",o1h:"Empréstimo a prazo (term loan)",o1:"Um valor definido pago em um período definido, geralmente com pagamentos regulares. Mais fácil de planejar quando pagamento e custo total estão claros por escrito.",o2h:"Linha de crédito empresarial",o2:"Acesso a um limite de crédito que você usa conforme a necessidade e depois paga. Útil para intervalos entre serviços e recebimentos. Observe taxas, regras de uso e renovação.",o3h:"Opções SBA via credores parceiros",o3:"Programas de empréstimo com garantia do governo oferecidos por credores participantes, não pela Kapta Capital. Podem demorar mais e exigir mais documentação. Você nunca precisa de um agente para solicitar um empréstimo SBA, e qualquer remuneração de agente deve ser divulgada conforme as regras do SBA.",o4h:"Financiamento de equipamentos",o4:"Financiamento vinculado a um caminhão, máquina ou outro equipamento. Confirme quem é o dono do equipamento durante e depois do prazo, e o custo total.",o5h:"Capital de giro",o5:"Dinheiro para folha de pagamento, materiais, estoque e operação. A estrutura importa mais que o nome — sempre pergunte o valor total a pagar.",o6h:"Financiamento baseado em receita",o6:"Pagamento vinculado à receita ou débitos frequentes fixos. Pode ser rápido de obter e muito caro. Compare com todas as opções mais baratas primeiro.",mcaH:"⚠️ Aviso honesto: merchant cash advances (MCA) podem ser muito caros",mca:"Um MCA geralmente é uma compra de recebíveis futuros, não um empréstimo tradicional. Débitos diários ou semanais, preço por fator, garantia pessoal, gravame UCC e ofertas de renovação podem prender uma empresa em ciclos caros. Não empurramos MCA primeiro. Se um parceiro oferecer um, peça o valor total a pagar, todas as taxas, o cronograma de débitos e o custo em um mês fraco — por escrito — antes de assinar.",checkH:"Antes de assinar qualquer oferta, confira esta conta",checkLead:"De qualquer empresa de financiamento — inclusive um parceiro que indicarmos. Uma boa oferta sobrevive a estas perguntas.",c1:"<strong>Total a pagar:</strong> Quanto recebo e quanto pagarei no total, incluindo todas as taxas?",c2:"<strong>Cronograma:</strong> Quanto, com que frequência (diário, semanal, mensal) e por quanto tempo?",c3:"<strong>Teste do mês fraco:</strong> Minha empresa ainda paga folha e aluguel se a receita cair por 60 dias?",c4:"<strong>Pagamento antecipado:</strong> Há desconto ou multa para pagar antes?",c5:"<strong>Garantias e gravames:</strong> Estou dando garantia pessoal? Será registrado gravame UCC contra minha empresa?",c6:"<strong>Divulgação escrita:</strong> Recebi a divulgação escrita de custos do provedor antes do fechamento?",c7:"<strong>Sem pressão:</strong> Posso levar os documentos para casa e revisar no meu idioma antes de assinar?",formH:"Contato — depois de ler as informações acima",formLead:"E-mail ou DM no Instagram só com a lista básica abaixo. Não é solicitação de empréstimo e não garante oferta. Nunca envie SSN, data de nascimento, login bancário, extratos, impostos ou documentos à Kapta Capital.",fName:"Seu nome *",fBusiness:"Nome da empresa *",fPhone:"Telefone *",fEmail:"E-mail *",fCity:"Cidade (Flórida) *",fType:"Tipo de empresa",optSelect:"Selecione…",optSelect2:"Selecione…",optSelect3:"Selecione…",optSelect4:"Selecione…",bt1:"Empreiteiro / trades",bt2:"Empresa de piscina",bt3:"Empresa de limpeza",bt4:"Caminhão / owner-operator",bt5:"Restaurante / alimentação",bt6:"Loja / varejo",bt7:"Outra pequena empresa",fTime:"Tempo de empresa *",tb1:"Menos de 6 meses",tb2:"6–12 meses",tb3:"1–2 anos",tb4:"2+ anos",fRevenue:"Receita mensal aproximada *",rv1:"Abaixo de $10,000",rv2:"$10,000 – $24,999",rv3:"$25,000 – $49,999",rv4:"$50,000 – $99,999",rv5:"$100,000+",fAmount:"Valor que você está considerando *",am1:"Abaixo de $10,000",am2:"$10,000 – $24,999",am3:"$25,000 – $49,999",am4:"$50,000 – $99,999",am5:"$100,000+",am6:"Ainda não sei",fLang:"Idioma preferido",fPurpose:"Para que o dinheiro seria usado?",consent:"Privacidade e consentimento: ao nos contatar, você concorda que podemos responder. Compartilhamos informações básicas com parceiro só com sua permissão. Não vendemos informações pessoais.",submit:"Enviar interesse",formNote:"Enviar este formulário não é uma solicitação de empréstimo e não garante nenhuma oferta. Um parceiro de financiamento toma todas as decisões de elegibilidade e crédito.",footPhone:"Telefone"},
-es:{fitH:"Para quién encaja — y quién debe esperar",fitLead:"La elegibilidad siempre la decide el socio, nunca nosotros.",fit1h:"Generalmente mejor encaje",fit1:"Negocio operando con ingresos reales; generalmente 1+ año; generalmente $25,000+/mes en muchos programas; uso claro del dinero; dueño dispuesto a revisar costo total antes de firmar.",fit2h:"Probablemente todavía no",fit2:"Negocio nuevo sin ingresos; ingresos muy bajos para pago seguro; préstamo personal; necesitar aprobación, tasa o fecha garantizada — nadie honesto promete eso.",fit3h:"Si aún no es el momento",fit3:"Se lo diremos claramente. Aumentar ingresos, mantener banca ordenada y esperar puede ser mejor. Financiamiento caro demasiado temprano puede dañar más que esperar.",afterH:"Qué pasa después de contactarnos",after1h:"Respondemos con preguntas de encaje",after1:"Solo preguntas básicas. Sin estados de cuenta, SSN, acceso bancario ni fecha de nacimiento — nunca a nosotros.",after2h:"Presentación solo con permiso",after2:"No compartimos su información básica con un socio sin consentimiento. No vendemos información personal.",after3h:"El socio decide",after3:"Solicitud, documentos, elegibilidad, oferta y cierre son con el socio, por su proceso seguro. Podemos ganar comisión si se financia.",includeH:"Incluya solo esto",include:"Su nombre y nombre del negocio · Ciudad (Florida) · Tipo de negocio · Tiempo en el negocio · Rango de ingresos mensuales · Rango de monto y propósito · Idioma EN/PT/ES",neverH:"Nunca nos envíe",never:"NO envíe SSN, fecha de nacimiento, acceso bancario, estados de cuenta, impuestos ni documentos por correo, DM, mensaje o WhatsApp. Si el socio los necesita, van únicamente en su formulario seguro.",navWho:"A quién ayudamos",navHow:"Cómo funciona",navOptions:"Opciones de financiamiento",navCheck:"Evalúe una oferta",navInterest:"Contacto",eyebrow:"Business Funding Connections · Sur de Florida",h1a:"Capture el",h1b:"capital",h1c:"para",h1d:"crecer.",lead:"Kapta Capital conecta a dueños de pequeñas empresas con socios de financiamiento que pueden ofrecer capital de trabajo, préstamos a plazo, líneas de crédito, financiamiento de equipos y opciones SBA a través de prestamistas socios. Hablamos inglés, portugués y español — y explicamos el costo real antes de que usted decida cualquier cosa.",cta1:"Lea, luego contáctenos",cta2:"Vea cómo funciona",heroNote:"Kapta Capital no es un prestamista/lender. No prestamos dinero, no tomamos decisiones de crédito ni garantizamos aprobación, tasas, montos o plazos. Si un socio financia su negocio, podemos ganar una comisión pagada por el socio. Nunca cobramos una tarifa por adelantado al dueño del negocio.",t1h:"No somos lender",t1:"Lo presentamos con un socio de financiamiento. El socio decide.",t2h:"Sin tarifa por adelantado",t2:"Nunca cobramos por hacer la presentación.",t3h:"Sus documentos protegidos",t3:"Nunca nos envíe estados de cuenta, SSN, acceso bancario ni fecha de nacimiento. Los documentos sensibles van únicamente en el formulario seguro del socio.",t4h:"EN · PT · ES",t4:"Explicaciones reales en su idioma, incluidas las partes costosas.",whoH:"A quién ayudamos",whoLead:"Hecho para los dueños que construyen el sur de Florida — especialmente pequeñas empresas brasileñas y de habla hispana que los bancos suelen pasar por alto. La elegibilidad siempre la decide el socio de financiamiento, nunca nosotros.",w1h:"Contratistas y trades",w1:"Materiales, nómina y equipos mientras espera que le paguen por los trabajos.",w2h:"Compañías de piscinas",w2:"Camiones, químicos, reparaciones y nuevas rutas sin vaciar el efectivo.",w3h:"Compañías de limpieza",w3:"Suministros, vehículos y contratación para nuevos contratos.",w4h:"Dueños de camión",w4:"Reparaciones, seguro, combustible y necesidades de equipo.",w5h:"Pequeños negocios locales",w5:"Tiendas, salones, restaurantes y servicios en todo el sur de Florida.",w6h:"Dueños a quienes el banco dijo “todavía no”",w6:"Le diremos con honestidad si esperar y aumentar ingresos es la mejor decisión.",howH:"Cómo funciona",howLead:"Información completa primero.  Sin presión, sin promesas que no podemos cumplir.",s1h:"Cuéntenos sobre su negocio",s1:"Información básica por correo o DM: quién es usted, qué hace su negocio, cuánto tiempo lleva operando y aproximadamente qué necesita. Sin estados de cuenta. Sin SSN. Sin acceso bancario.",s2h:"Lo presentamos con un socio",s2:"Con su permiso, compartimos su información básica de contacto y del negocio con un socio de financiamiento. Los documentos sensibles van únicamente en el formulario seguro de ese socio — nunca a nosotros por mensaje, correo o WhatsApp.",s3h:"Usted evalúa la oferta real",s3:"El socio decide elegibilidad y condiciones. Antes de firmar cualquier cosa, revise el monto total a pagar, tamaño y frecuencia de pagos, tarifas y qué sucede en un mes lento. Si las cuentas dañan su negocio, no acepte.",optH:"Opciones de financiamiento, explicadas con honestidad",optLead:"Los productos siguientes pueden ser ofrecidos por socios de financiamiento, sujetos a elegibilidad y aprobación del socio. Kapta Capital no ofrece ni garantiza ninguno directamente.",o1h:"Préstamo a plazo (term loan)",o1:"Un monto definido que se paga en un período definido, generalmente con pagos regulares. Más fácil de presupuestar cuando el pago y el costo total están claros por escrito.",o2h:"Línea de crédito comercial",o2:"Acceso a un límite de crédito que usa según lo necesite y luego paga. Útil para intervalos entre trabajos y pagos. Observe tarifas, reglas de uso y renovación.",o3h:"Opciones SBA vía prestamistas socios",o3:"Programas de préstamos respaldados por el gobierno ofrecidos por prestamistas participantes, no por Kapta Capital. Pueden tardar más y requerir más documentación. Usted nunca necesita un agente para solicitar un préstamo SBA, y cualquier compensación de agente debe divulgarse según las reglas de la SBA.",o4h:"Financiamiento de equipos",o4:"Financiamiento vinculado a un camión, máquina u otro equipo. Confirme quién es dueño del equipo durante y después del plazo, y el costo total.",o5h:"Capital de trabajo",o5:"Dinero para nómina, materiales, inventario y operación. La estructura importa más que el nombre — siempre pregunte el monto total a pagar.",o6h:"Financiamiento basado en ingresos",o6:"Pago vinculado a ingresos o débitos frecuentes fijos. Puede obtenerse rápido y ser muy costoso. Compárelo primero con todas las opciones más baratas.",mcaH:"⚠️ Advertencia honesta: los merchant cash advances (MCA) pueden ser muy costosos",mca:"Un MCA generalmente es una compra de cuentas por cobrar futuras, no un préstamo tradicional. Débitos diarios o semanales, precio por factor, garantías personales, gravámenes UCC y ofertas de renovación pueden atrapar a un negocio en ciclos costosos. No impulsamos los MCA primero. Si un socio ofrece uno, pida el monto total a pagar, cada tarifa, el calendario de débitos y el costo en un mes lento — por escrito — antes de firmar.",checkH:"Antes de firmar cualquier oferta, revise estas cuentas",checkLead:"De cualquier compañía de financiamiento — incluido un socio que presentemos. Una buena oferta supera estas preguntas.",c1:"<strong>Total a pagar:</strong> ¿Cuánto recibo y cuánto pagaré en total, incluidas todas las tarifas?",c2:"<strong>Calendario de pagos:</strong> ¿Cuánto, con qué frecuencia (diario, semanal, mensual) y por cuánto tiempo?",c3:"<strong>Prueba del mes lento:</strong> ¿Mi negocio aún puede pagar nómina y renta si los ingresos bajan por 60 días?",c4:"<strong>Pago anticipado:</strong> ¿Hay descuento o multa por pagar antes?",c5:"<strong>Garantías y gravámenes:</strong> ¿Estoy dando garantía personal? ¿Se registrará un gravamen UCC contra mi negocio?",c6:"<strong>Divulgación escrita:</strong> ¿Recibí la divulgación escrita de costos del proveedor antes del cierre?",c7:"<strong>Sin presión:</strong> ¿Puedo llevarme los documentos a casa y revisarlos en mi idioma antes de firmar?",formH:"Contacto — después de leer la información anterior",formLead:"Correo o DM de Instagram solo con la lista básica. No es solicitud de préstamo y no garantiza oferta. Nunca envíe SSN, fecha de nacimiento, acceso bancario, estados de cuenta, impuestos ni documentos a Kapta Capital.",fName:"Su nombre *",fBusiness:"Nombre del negocio *",fPhone:"Teléfono *",fEmail:"Correo electrónico *",fCity:"Ciudad (Florida) *",fType:"Tipo de negocio",optSelect:"Seleccione…",optSelect2:"Seleccione…",optSelect3:"Seleccione…",optSelect4:"Seleccione…",bt1:"Contratista / trades",bt2:"Compañía de piscinas",bt3:"Compañía de limpieza",bt4:"Camión / owner-operator",bt5:"Restaurante / comida",bt6:"Tienda / comercio",bt7:"Otro pequeño negocio",fTime:"Tiempo en el negocio *",tb1:"Menos de 6 meses",tb2:"6–12 meses",tb3:"1–2 años",tb4:"2+ años",fRevenue:"Ingresos mensuales aproximados *",rv1:"Menos de $10,000",rv2:"$10,000 – $24,999",rv3:"$25,000 – $49,999",rv4:"$50,000 – $99,999",rv5:"$100,000+",fAmount:"Monto que está considerando *",am1:"Menos de $10,000",am2:"$10,000 – $24,999",am3:"$25,000 – $49,999",am4:"$50,000 – $99,999",am5:"$100,000+",am6:"Aún no estoy seguro",fLang:"Idioma preferido",fPurpose:"¿Para qué se usaría el dinero?",consent:"Privacidad y consentimiento: al contactarnos, acepta que podemos responder. Compartimos información básica con un socio solo con su permiso. No vendemos información personal.",submit:"Enviar interés",formNote:"Enviar este formulario no es una solicitud de préstamo y no garantiza ninguna oferta. Un socio de financiamiento toma todas las decisiones de elegibilidad y crédito.",footPhone:"Teléfono"}
-};
-let currentLang="en";
-function setLang(lang){currentLang=lang;document.documentElement.lang=lang;
-document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.getAttribute("data-i18n");if(I18N[lang]&&I18N[lang][k])el.innerHTML=I18N[lang][k];});
-document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("active",b.getAttribute("data-lang")===lang));
+const T={
+en:{navWho:"Who we help",navHow:"How it works",navOpt:"Options",navCalc:"Calculator",navContact:"Contact",
+eyebrow:"South Florida · Business Funding Connections",h1a:"Capture the",h1b:"capital",h1c:"to",h1d:"grow.",
+lead:"Kapta Capital connects South Florida small businesses — contractors, pool companies, cleaners, trucking — with funding options through our partners, in English, Portuguese and Spanish.",
+cta1:"Read first, then contact us",cta2:"Check the real cost ↓",
+heroNote:"Kapta Capital is not a lender. We introduce businesses to funding partners and may earn a commission if a deal funds. No upfront fee, ever. Subject to approval. Terms vary.",
+t1b:"Not a lender",t1:"We connect you to partners — we never lend our own money.",t2b:"$0 upfront",t2:"No upfront fee charged to the business owner. Ever.",t3:"We speak your language, start to finish.",t4b:"Full info first",t4:"Everything explained here before you ever reach out.",
+whoK:"Who we help",whoH:"Built for the businesses that build South Florida.",whoLead:"If your business runs on crews, routes, jobs and invoices — not on a bank's perfect paperwork — you are who we built this for.",
+ind1h:"Contractors & construction",ind1:"Materials, payroll and equipment while you wait on draws and invoices to clear.",
+ind2h:"Pool companies",ind2:"Trucks, chemicals, repairs and new routes — grow the route list without draining cash.",
+ind3h:"Cleaning companies",ind3:"Supplies, vehicles and hiring for new contracts, residential or commercial.",
+ind4h:"Trucking & owner-operators",ind4:"Repairs, fuel, insurance and the next truck — keep the wheels turning.",
+fitK:"Honest fit check",fitH:"Who this fits — and who should wait.",
+fitTag:"Usually a fit",fit1:"In business 1+ year (many programs ask this)",fit2:"Around $25,000+/month in revenue for many options",fit3:"A clear use for the money that makes the business more",fit4:"Payments that still work in your slowest month",
+waitTag:"Better to wait",wait1:"Brand-new business with no revenue yet",wait2:"Revenue too small for the payment you would owe",wait3:"Looking for personal money, not business funding",wait4:"Anyone promising guaranteed approval — that is a red flag, including from us. We never promise it.",
+howK:"How it works",howH:"Three steps. No pressure, no promises we cannot keep.",howLead:"You read everything on this page first. Then, and only then, you decide.",
+s1h:"You reach out",s1:"Email or Instagram DM with the basic checklist below. No sensitive documents — ever.",
+s2h:"We introduce you",s2:"With your permission, we connect you to a funding partner who fits your situation. Sensitive documents go only into the partner's secure form.",
+s3h:"You decide",s3:"The partner presents options and full costs. You compare total payback and payment size — and you can always say no.",
+optK:"Funding options",optH:"Options, explained honestly.",optLead:"Different tools for different jobs. The cheapest money is usually the slowest — the fastest is usually the most expensive. Anyone who hides that is not helping you.",
+o1h:"Business term loans",o1:"A lump sum repaid over a set term, usually monthly. Often the lowest cost when you qualify — and usually the most paperwork.",
+o2h:"Business line of credit",o2:"Draw what you need, pay interest only on what you use. Good for gaps between jobs and invoices.",
+o3h:"Equipment financing",o3:"For trucks, machines and tools — the equipment itself helps secure the deal.",
+o4h:"SBA loans",o4:"Government-backed, often the best rates and longest terms — and the slowest, most documented process. You never need an agent to apply for an SBA loan.",
+o5h:"Invoice / receivables financing",o5:"Turn unpaid invoices into cash now instead of waiting 30–60 days to get paid.",
+o6tag:"⚠ Expensive — last resort",o6h:"Merchant cash advance (MCA)",o6:"Fast, but often very expensive, with daily or weekly payments that can crush cash flow. We will never push this first, and we will show you the total payback math before you ever consider it.",
+calcK:"Total-payback calculator",calcH:"Before you sign any offer, check this math.",calcLead:"Educational only — not a quote, not an offer. Enter any offer you receive, from anyone, and see what it really costs.",
+cAmt:"Amount you receive ($)",cTotal:"Total you must pay back ($)",cPay:"Payment amount ($)",cFreq:"How often?",cDaily:"Daily (business days)",cWeekly:"Weekly",cMonthly:"Monthly",cSlow:"Your slowest month revenue ($)",
+rCost:"Total cost of the money",rPct:"Cost as % of amount received",rCount:"Number of payments",rMonthly:"≈ Monthly payment burden",rSlowPct:"Share of a slow month's revenue",
+calcNote:"Rule of thumb: if the payment only works in your best month, it does not work. Run the slow-month test on every offer.",
+warnOk:"✓ This payment looks survivable in a slow month on these numbers — still compare total cost against other options before signing.",
+warnMid:"⚠ Careful: this payment eats a big share of a slow month. One bad month could put you behind.",
+warnBad:"🚨 Danger: this payment would take most of a slow month's revenue before payroll, materials or rent. Think very hard before signing anything like this.",
+warnInvalid:"Enter an amount received, a total payback higher than it, and a payment to see the math.",
+afterK:"After you contact us",afterH:"What happens next — no surprises.",
+a1h:"A real conversation",a1:"We ask about your business, time operating, revenue range and what the money is for. In your language.",
+a2h:"Your permission first",a2:"Nothing is shared with any partner until you say yes. We do not sell your information.",
+a3h:"Full costs before signing",a3:"The partner must show total payback, payment amount and frequency in writing. If the math fails your slow month, walk away — we will tell you the same.",
+faqH:"Questions, answered straight.",
+q1:"Are you a lender?",qa1:"No. Kapta Capital is not a lender and does not lend its own money. We introduce businesses to funding partners and may earn a commission if a deal funds.",
+q2:"Do you charge me a fee?",qa2:"No upfront fee, ever. If a deal funds, the partner may pay us a commission — that is disclosed here so you know exactly how we earn.",
+q3:"Can you guarantee approval, a rate, or timing?",qa3:"No — and be careful with anyone who does. Approval, amounts, rates and timing are decided by the funding partner, subject to approval. Terms vary.",
+q4:"What documents do I send you?",qa4:"None of the sensitive ones. Never send us your SSN, date of birth, bank login, bank statements or tax documents. If a partner needs documents, they go only into that partner's secure form.",
+q5:"My business is new / small. Should I apply?",qa5:"Many programs look for 1+ year in business and around $25,000+/month revenue. Below that, options are limited and often expensive. Reach out and we will tell you honestly if waiting is smarter.",
+q6:"What is a merchant cash advance, really?",qa6:"An advance repaid with daily or weekly payments, usually at a much higher total cost than a loan. It can help in a true emergency and hurt badly as a habit. Always compare total payback first — use the calculator above.",
+conK:"Contact",conH:"Read everything above? Then reach out.",conLead:"Email or DM with this basic checklist. That is all we need to start a conversation.",
+conListH:"Include this:",cl1:"Your name and business name",cl2:"City",cl3:"Time in business",cl4:"Monthly revenue range",cl5:"Amount you are looking for and what it is for",cl6:"Preferred language: EN / PT / ES",
+neverH:"🚫 Never send us:",never:"SSN, date of birth, bank login, bank statements, tax returns or ID documents. Anyone asking you to send those by email, DM or WhatsApp is putting you at risk — including if they claim to be us.",
+privacy:"Privacy: we share your basic information with a funding partner only with your permission, and we do not sell your information.",
+foot1:"Kapta Capital is not a lender, bank, or government agency, and is not affiliated with the SBA. We are a referral/broker connection service: we introduce businesses to third-party funding partners and may earn a commission if a transaction funds. No upfront fee is charged to the business owner.",
+foot2:"All funding is subject to approval by the funding partner. Terms, amounts, rates and timing vary and are never guaranteed. Merchant cash advances and revenue-based financing can be very expensive — always compare total payback and payment frequency before signing."},
+pt:{navWho:"Quem ajudamos",navHow:"Como funciona",navOpt:"Opções",navCalc:"Calculadora",navContact:"Contato",
+eyebrow:"South Florida · Conexões de financiamento empresarial",h1a:"Capture o",h1b:"capital",h1c:"para",h1d:"crescer.",
+lead:"A Kapta Capital conecta pequenas empresas do South Florida — empreiteiros, empresas de piscina, limpeza e transporte — com opções de financiamento através de parceiros, em inglês, português e espanhol.",
+cta1:"Leia primeiro, depois fale conosco",cta2:"Veja o custo real ↓",
+heroNote:"A Kapta Capital não é um banco nem empresta dinheiro próprio. Apresentamos empresas a parceiros de financiamento e podemos ganhar comissão se o negócio fechar. Sem taxa antecipada, nunca. Sujeito a aprovação. Termos variam.",
+t1b:"Não emprestamos",t1:"Conectamos você a parceiros — nunca emprestamos dinheiro próprio.",t2b:"$0 antecipado",t2:"Nenhuma taxa antecipada cobrada do dono da empresa. Nunca.",t3:"Falamos sua língua, do início ao fim.",t4b:"Informação completa",t4:"Tudo explicado aqui antes de você falar conosco.",
+whoK:"Quem ajudamos",whoH:"Feita para as empresas que constroem o South Florida.",whoLead:"Se sua empresa funciona com equipes, rotas, obras e faturas — e não com a papelada perfeita de um banco — foi para você que criamos isto.",
+ind1h:"Empreiteiros e construção",ind1:"Material, folha de pagamento e equipamentos enquanto você espera medições e faturas.",
+ind2h:"Empresas de piscina",ind2:"Caminhões, químicos, reparos e novas rotas — cresça sem esvaziar o caixa.",
+ind3h:"Empresas de limpeza",ind3:"Suprimentos, veículos e contratações para novos contratos, residenciais ou comerciais.",
+ind4h:"Transporte e caminhoneiros",ind4:"Reparos, combustível, seguro e o próximo caminhão — mantenha as rodas girando.",
+fitK:"Avaliação honesta",fitH:"Para quem funciona — e quem deve esperar.",
+fitTag:"Normalmente funciona",fit1:"Empresa com 1+ ano (muitos programas pedem isso)",fit2:"Cerca de $25.000+/mês de faturamento para muitas opções",fit3:"Um uso claro para o dinheiro que faz a empresa render mais",fit4:"Pagamentos que cabem até no seu mês mais fraco",
+waitTag:"Melhor esperar",wait1:"Empresa recém-aberta, ainda sem faturamento",wait2:"Faturamento pequeno demais para o pagamento que assumiria",wait3:"Procurando dinheiro pessoal, não empresarial",wait4:"Quem promete aprovação garantida — sinal de alerta, inclusive de nós. Nunca prometemos isso.",
+howK:"Como funciona",howH:"Três passos. Sem pressão, sem promessas que não podemos cumprir.",howLead:"Você lê tudo nesta página primeiro. Só depois decide.",
+s1h:"Você fala conosco",s1:"E-mail ou DM no Instagram com a lista básica abaixo. Nenhum documento sensível — nunca.",
+s2h:"Nós apresentamos você",s2:"Com sua permissão, conectamos você a um parceiro adequado à sua situação. Documentos sensíveis vão só no formulário seguro do parceiro.",
+s3h:"Você decide",s3:"O parceiro apresenta opções e custos completos. Você compara o total a pagar e o valor do pagamento — e sempre pode dizer não.",
+optK:"Opções de financiamento",optH:"Opções, explicadas com honestidade.",optLead:"Ferramentas diferentes para trabalhos diferentes. O dinheiro mais barato costuma ser o mais lento — o mais rápido costuma ser o mais caro. Quem esconde isso não está ajudando você.",
+o1h:"Empréstimo empresarial a prazo",o1:"Valor único pago em prazo definido, geralmente mensal. Costuma ser o menor custo quando você se qualifica — e a maior papelada.",
+o2h:"Linha de crédito empresarial",o2:"Use o que precisar e pague juros só sobre o que usar. Boa para buracos entre obras e faturas.",
+o3h:"Financiamento de equipamentos",o3:"Para caminhões, máquinas e ferramentas — o próprio equipamento ajuda a garantir.",
+o4h:"Empréstimos SBA",o4:"Com garantia do governo, costumam ter as melhores taxas e prazos — e o processo mais lento e documentado. Você nunca precisa de um agente para pedir um SBA.",
+o5h:"Antecipação de faturas",o5:"Transforme faturas não pagas em caixa agora, sem esperar 30–60 dias.",
+o6tag:"⚠ Caro — último recurso",o6h:"Merchant cash advance (MCA)",o6:"Rápido, mas muitas vezes muito caro, com pagamentos diários ou semanais que podem esmagar o fluxo de caixa. Nunca empurramos isso primeiro, e mostramos a conta do total antes de você considerar.",
+calcK:"Calculadora do total a pagar",calcH:"Antes de assinar qualquer oferta, confira esta conta.",calcLead:"Apenas educativa — não é cotação nem oferta. Coloque qualquer oferta que receber, de qualquer um, e veja quanto ela realmente custa.",
+cAmt:"Valor que você recebe ($)",cTotal:"Total que você deve pagar ($)",cPay:"Valor do pagamento ($)",cFreq:"Com que frequência?",cDaily:"Diário (dias úteis)",cWeekly:"Semanal",cMonthly:"Mensal",cSlow:"Faturamento do seu mês mais fraco ($)",
+rCost:"Custo total do dinheiro",rPct:"Custo como % do valor recebido",rCount:"Número de pagamentos",rMonthly:"≈ Peso mensal do pagamento",rSlowPct:"Parte do faturamento de um mês fraco",
+calcNote:"Regra prática: se o pagamento só cabe no seu melhor mês, ele não cabe. Faça o teste do mês fraco em toda oferta.",
+warnOk:"✓ Este pagamento parece suportável num mês fraco com esses números — mesmo assim compare o custo total com outras opções antes de assinar.",
+warnMid:"⚠ Cuidado: este pagamento consome uma parte grande de um mês fraco. Um mês ruim pode atrasar você.",
+warnBad:"🚨 Perigo: este pagamento levaria a maior parte do faturamento de um mês fraco, antes de folha, material ou aluguel. Pense muito antes de assinar algo assim.",
+warnInvalid:"Informe o valor recebido, um total a pagar maior que ele e um pagamento para ver a conta.",
+afterK:"Depois do contato",afterH:"O que acontece a seguir — sem surpresas.",
+a1h:"Uma conversa de verdade",a1:"Perguntamos sobre sua empresa, tempo de operação, faixa de faturamento e para que é o dinheiro. Na sua língua.",
+a2h:"Sua permissão primeiro",a2:"Nada é compartilhado com parceiro algum até você dizer sim. Não vendemos suas informações.",
+a3h:"Custos completos antes de assinar",a3:"O parceiro deve mostrar por escrito o total a pagar, o valor e a frequência do pagamento. Se a conta não cabe no mês fraco, vá embora — diremos o mesmo.",
+faqH:"Perguntas, respondidas direto.",
+q1:"Vocês emprestam dinheiro?",qa1:"Não. A Kapta Capital não é um banco e não empresta dinheiro próprio. Apresentamos empresas a parceiros de financiamento e podemos ganhar comissão se o negócio fechar.",
+q2:"Vocês cobram alguma taxa de mim?",qa2:"Nenhuma taxa antecipada, nunca. Se o negócio fechar, o parceiro pode nos pagar uma comissão — isso está divulgado aqui para você saber exatamente como ganhamos.",
+q3:"Vocês garantem aprovação, taxa ou prazo?",qa3:"Não — e cuidado com quem garante. Aprovação, valores, taxas e prazos são decididos pelo parceiro, sujeitos a aprovação. Termos variam.",
+q4:"Quais documentos envio para vocês?",qa4:"Nenhum dos sensíveis. Nunca nos envie SSN, data de nascimento, login do banco, extratos ou documentos fiscais. Se um parceiro precisar de documentos, eles vão só no formulário seguro dele.",
+q5:"Minha empresa é nova / pequena. Devo tentar?",qa5:"Muitos programas pedem 1+ ano de empresa e cerca de $25.000+/mês de faturamento. Abaixo disso, as opções são limitadas e muitas vezes caras. Fale conosco e diremos com honestidade se esperar é mais inteligente.",
+q6:"O que é um merchant cash advance, de verdade?",qa6:"Uma antecipação paga com pagamentos diários ou semanais, geralmente com custo total bem maior que um empréstimo. Pode ajudar numa emergência real e prejudicar muito como hábito. Sempre compare o total a pagar primeiro — use a calculadora acima.",
+conK:"Contato",conH:"Leu tudo acima? Então fale conosco.",conLead:"E-mail ou DM com esta lista básica. É só isso que precisamos para começar a conversa.",
+conListH:"Inclua isto:",cl1:"Seu nome e nome da empresa",cl2:"Cidade",cl3:"Tempo de empresa",cl4:"Faixa de faturamento mensal",cl5:"Valor que procura e para que é",cl6:"Língua preferida: EN / PT / ES",
+neverH:"🚫 Nunca nos envie:",never:"SSN, data de nascimento, login do banco, extratos bancários, declarações fiscais ou documentos de identidade. Quem pede isso por e-mail, DM ou WhatsApp está colocando você em risco — inclusive se disser que somos nós.",
+privacy:"Privacidade: compartilhamos suas informações básicas com um parceiro somente com sua permissão, e não vendemos suas informações.",
+foot1:"A Kapta Capital não é um banco, instituição financeira ou agência do governo, e não é afiliada à SBA. Somos um serviço de conexão/indicação: apresentamos empresas a parceiros de financiamento terceiros e podemos ganhar comissão se a transação fechar. Nenhuma taxa antecipada é cobrada do dono da empresa.",
+foot2:"Todo financiamento está sujeito à aprovação do parceiro. Termos, valores, taxas e prazos variam e nunca são garantidos. Merchant cash advances e financiamento baseado em receita podem ser muito caros — sempre compare o total a pagar e a frequência do pagamento antes de assinar."},
+es:{navWho:"A quién ayudamos",navHow:"Cómo funciona",navOpt:"Opciones",navCalc:"Calculadora",navContact:"Contacto",
+eyebrow:"South Florida · Conexiones de financiamiento empresarial",h1a:"Captura el",h1b:"capital",h1c:"para",h1d:"crecer.",
+lead:"Kapta Capital conecta pequeñas empresas del South Florida — contratistas, empresas de piscinas, limpieza y transporte — con opciones de financiamiento a través de socios, en inglés, portugués y español.",
+cta1:"Lee primero, luego contáctanos",cta2:"Mira el costo real ↓",
+heroNote:"Kapta Capital no es un prestamista. Presentamos empresas a socios de financiamiento y podemos ganar una comisión si el trato se cierra. Sin cargo por adelantado, nunca. Sujeto a aprobación. Los términos varían.",
+t1b:"No prestamos",t1:"Te conectamos con socios — nunca prestamos dinero propio.",t2b:"$0 por adelantado",t2:"Ningún cargo por adelantado al dueño de la empresa. Nunca.",t3:"Hablamos tu idioma, de principio a fin.",t4b:"Información completa",t4:"Todo explicado aquí antes de que nos contactes.",
+whoK:"A quién ayudamos",whoH:"Hecha para las empresas que construyen el South Florida.",whoLead:"Si tu empresa funciona con cuadrillas, rutas, obras y facturas — y no con el papeleo perfecto de un banco — para ti creamos esto.",
+ind1h:"Contratistas y construcción",ind1:"Materiales, nómina y equipos mientras esperas pagos y facturas.",
+ind2h:"Empresas de piscinas",ind2:"Camiones, químicos, reparaciones y nuevas rutas — crece sin vaciar la caja.",
+ind3h:"Empresas de limpieza",ind3:"Suministros, vehículos y contrataciones para nuevos contratos, residenciales o comerciales.",
+ind4h:"Transporte y camioneros",ind4:"Reparaciones, combustible, seguro y el próximo camión — mantén las ruedas girando.",
+fitK:"Evaluación honesta",fitH:"Para quién funciona — y quién debe esperar.",
+fitTag:"Normalmente funciona",fit1:"Empresa con 1+ año (muchos programas lo piden)",fit2:"Alrededor de $25,000+/mes de ingresos para muchas opciones",fit3:"Un uso claro del dinero que haga rendir más a la empresa",fit4:"Pagos que funcionan hasta en tu mes más flojo",
+waitTag:"Mejor esperar",wait1:"Empresa recién abierta, aún sin ingresos",wait2:"Ingresos demasiado pequeños para el pago que asumirías",wait3:"Buscando dinero personal, no empresarial",wait4:"Quien promete aprobación garantizada — señal de alerta, incluso de nosotros. Nunca lo prometemos.",
+howK:"Cómo funciona",howH:"Tres pasos. Sin presión, sin promesas que no podemos cumplir.",howLead:"Lees todo en esta página primero. Solo después decides.",
+s1h:"Nos contactas",s1:"Correo o DM de Instagram con la lista básica de abajo. Ningún documento sensible — nunca.",
+s2h:"Te presentamos",s2:"Con tu permiso, te conectamos con un socio adecuado a tu situación. Los documentos sensibles van solo en el formulario seguro del socio.",
+s3h:"Tú decides",s3:"El socio presenta opciones y costos completos. Comparas el total a pagar y el monto del pago — y siempre puedes decir que no.",
+optK:"Opciones de financiamiento",optH:"Opciones, explicadas con honestidad.",optLead:"Herramientas distintas para trabajos distintos. El dinero más barato suele ser el más lento — el más rápido suele ser el más caro. Quien esconde eso no te está ayudando.",
+o1h:"Préstamo empresarial a plazo",o1:"Una suma única pagada en un plazo definido, normalmente mensual. Suele ser el menor costo cuando calificas — y el mayor papeleo.",
+o2h:"Línea de crédito empresarial",o2:"Usa lo que necesites y paga interés solo sobre lo que uses. Buena para huecos entre obras y facturas.",
+o3h:"Financiamiento de equipos",o3:"Para camiones, máquinas y herramientas — el propio equipo ayuda a garantizar.",
+o4h:"Préstamos SBA",o4:"Con respaldo del gobierno, suelen tener las mejores tasas y plazos — y el proceso más lento y documentado. Nunca necesitas un agente para pedir un SBA.",
+o5h:"Financiamiento de facturas",o5:"Convierte facturas sin pagar en efectivo ahora, sin esperar 30–60 días.",
+o6tag:"⚠ Caro — último recurso",o6h:"Merchant cash advance (MCA)",o6:"Rápido, pero a menudo muy caro, con pagos diarios o semanales que pueden aplastar el flujo de caja. Nunca lo empujamos primero, y te mostramos la cuenta del total antes de que lo consideres.",
+calcK:"Calculadora del total a pagar",calcH:"Antes de firmar cualquier oferta, revisa esta cuenta.",calcLead:"Solo educativa — no es cotización ni oferta. Pon cualquier oferta que recibas, de quien sea, y mira cuánto cuesta de verdad.",
+cAmt:"Cantidad que recibes ($)",cTotal:"Total que debes pagar ($)",cPay:"Monto del pago ($)",cFreq:"¿Con qué frecuencia?",cDaily:"Diario (días laborables)",cWeekly:"Semanal",cMonthly:"Mensual",cSlow:"Ingresos de tu mes más flojo ($)",
+rCost:"Costo total del dinero",rPct:"Costo como % de lo recibido",rCount:"Número de pagos",rMonthly:"≈ Peso mensual del pago",rSlowPct:"Parte de los ingresos de un mes flojo",
+calcNote:"Regla práctica: si el pago solo funciona en tu mejor mes, no funciona. Haz la prueba del mes flojo en cada oferta.",
+warnOk:"✓ Este pago parece soportable en un mes flojo con estos números — aun así compara el costo total con otras opciones antes de firmar.",
+warnMid:"⚠ Cuidado: este pago se come una parte grande de un mes flojo. Un mes malo puede atrasarte.",
+warnBad:"🚨 Peligro: este pago se llevaría la mayor parte de los ingresos de un mes flojo, antes de nómina, materiales o renta. Piénsalo muy bien antes de firmar algo así.",
+warnInvalid:"Ingresa la cantidad recibida, un total a pagar mayor y un pago para ver la cuenta.",
+afterK:"Después del contacto",afterH:"Qué pasa después — sin sorpresas.",
+a1h:"Una conversación real",a1:"Preguntamos por tu empresa, tiempo operando, rango de ingresos y para qué es el dinero. En tu idioma.",
+a2h:"Tu permiso primero",a2:"Nada se comparte con ningún socio hasta que digas que sí. No vendemos tu información.",
+a3h:"Costos completos antes de firmar",a3:"El socio debe mostrar por escrito el total a pagar, el monto y la frecuencia del pago. Si la cuenta no cabe en el mes flojo, aléjate — te diremos lo mismo.",
+faqH:"Preguntas, respondidas directo.",
+q1:"¿Ustedes prestan dinero?",qa1:"No. Kapta Capital no es un prestamista y no presta dinero propio. Presentamos empresas a socios de financiamiento y podemos ganar una comisión si el trato se cierra.",
+q2:"¿Me cobran alguna tarifa?",qa2:"Ningún cargo por adelantado, nunca. Si el trato se cierra, el socio puede pagarnos una comisión — está divulgado aquí para que sepas exactamente cómo ganamos.",
+q3:"¿Garantizan aprobación, tasa o tiempo?",qa3:"No — y cuidado con quien lo garantice. Aprobación, montos, tasas y tiempos los decide el socio, sujetos a aprobación. Los términos varían.",
+q4:"¿Qué documentos les envío?",qa4:"Ninguno de los sensibles. Nunca nos envíes SSN, fecha de nacimiento, acceso al banco, estados de cuenta o documentos fiscales. Si un socio necesita documentos, van solo en su formulario seguro.",
+q5:"Mi empresa es nueva / pequeña. ¿Debo intentarlo?",qa5:"Muchos programas buscan 1+ año de empresa y alrededor de $25,000+/mes de ingresos. Por debajo de eso, las opciones son limitadas y a menudo caras. Contáctanos y te diremos con honestidad si esperar es más inteligente.",
+q6:"¿Qué es un merchant cash advance, de verdad?",qa6:"Un adelanto pagado con pagos diarios o semanales, normalmente con un costo total mucho mayor que un préstamo. Puede ayudar en una emergencia real y dañar mucho como hábito. Compara siempre el total a pagar primero — usa la calculadora de arriba.",
+conK:"Contacto",conH:"¿Leíste todo lo anterior? Entonces contáctanos.",conLead:"Correo o DM con esta lista básica. Es todo lo que necesitamos para empezar la conversación.",
+conListH:"Incluye esto:",cl1:"Tu nombre y nombre de la empresa",cl2:"Ciudad",cl3:"Tiempo en el negocio",cl4:"Rango de ingresos mensuales",cl5:"Cantidad que buscas y para qué es",cl6:"Idioma preferido: EN / PT / ES",
+neverH:"🚫 Nunca nos envíes:",never:"SSN, fecha de nacimiento, acceso al banco, estados de cuenta, declaraciones fiscales o documentos de identidad. Quien te pida eso por correo, DM o WhatsApp te está poniendo en riesgo — incluso si dice ser nosotros.",
+privacy:"Privacidad: compartimos tu información básica con un socio solo con tu permiso, y no vendemos tu información.",
+foot1:"Kapta Capital no es un prestamista, banco ni agencia del gobierno, y no está afiliada a la SBA. Somos un servicio de conexión/referencia: presentamos empresas a socios de financiamiento terceros y podemos ganar una comisión si una transacción se cierra. No se cobra ningún cargo por adelantado al dueño de la empresa.",
+foot2:"Todo financiamiento está sujeto a la aprobación del socio. Términos, montos, tasas y tiempos varían y nunca están garantizados. Los merchant cash advances y el financiamiento basado en ingresos pueden ser muy caros — compara siempre el total a pagar y la frecuencia del pago antes de firmar."}};
+let lang=localStorage.getItem('kaptaLang')||'en';
+const $=id=>document.getElementById(id);
+const money=n=>'$'+Math.round(n).toLocaleString('en-US');
+function calc(){
+ const t=T[lang],amt=+$('amt').value,total=+$('total').value,pay=+$('pay').value,slow=+$('slow').value,f=$('freq').value;
+ if(!(amt>0&&total>amt&&pay>0)){$('calcWarn').textContent=t.warnInvalid;['rCost','rPct','rCount','rMonthly','rSlowPct'].forEach(i=>$(i).textContent='—');return}
+ const cost=total-amt,count=Math.ceil(total/pay),perMonth=f==='daily'?pay*21.7:f==='weekly'?pay*4.33:pay;
+ $('rCost').textContent=money(cost);$('rPct').textContent=(cost/amt*100).toFixed(0)+'%';
+ $('rCount').textContent=count;$('rMonthly').textContent=money(perMonth);
+ if(slow>0){const p=perMonth/slow*100;$('rSlowPct').textContent=p.toFixed(0)+'%';
+  $('calcWarn').textContent=p>=50?t.warnBad:p>=25?t.warnMid:t.warnOk;}
+ else{$('rSlowPct').textContent='—';$('calcWarn').textContent=t.warnOk}
 }
-document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setLang(b.getAttribute("data-lang"))));
-</script>
-</body>
-</html>
+function setLang(l){lang=l;localStorage.setItem('kaptaLang',l);document.documentElement.lang=l;
+ document.querySelectorAll('[data-i]').forEach(e=>{const v=T[l][e.dataset.i];if(v)e.textContent=v});
+ document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));calc()}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+['amt','total','pay','slow','freq'].forEach(i=>$(i).addEventListener('input',calc));
+setLang(T[lang]?lang:'en');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+</script></body></html>
