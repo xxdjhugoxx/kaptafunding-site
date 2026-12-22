@@ -60,6 +60,43 @@ summary{cursor:pointer;font-weight:700;font-size:17px}details p{color:var(--mut)
 .never{border-color:rgba(255,120,120,.5)!important;background:rgba(255,90,90,.08)!important}
 footer{padding:52px 0 64px;border-top:1px solid var(--line);color:var(--mut);font-size:13.5px}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}.reveal.in{opacity:1;transform:none}
+
+/* intake + estimator */
+input[type=range]{padding:0;accent-color:var(--gold);height:36px;background:transparent;border:0}
+textarea{width:100%;padding:15px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(3,12,24,.72);color:#fff;font-size:16px;font-family:inherit;min-height:96px;resize:vertical}
+textarea:focus{outline:2px solid var(--gold)}
+.fieldGrid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.fieldGrid .full{grid-column:1/-1}
+.req{color:var(--gold2)} .hint{color:var(--mut);font-size:13px;margin-top:6px}
+.bandBox{margin-top:18px;padding:18px;border-radius:16px;border:1px solid rgba(53,227,154,.5);background:rgba(25,195,125,.12);font-size:15px}
+.bandBox.mid{border-color:rgba(255,210,122,.55);background:rgba(217,169,63,.13)}
+.bandBox.bad{border-color:rgba(255,157,92,.6);background:rgba(255,157,92,.13)}
+.bandBox b{font-size:19px;display:block;margin-bottom:5px}
+.scoreBar{height:10px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden;margin:14px 0 4px}
+.scoreBar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--green),var(--gold2));transition:width .5s}
+.formShell{background:linear-gradient(150deg,rgba(25,195,125,.12),rgba(217,169,63,.09) 55%,rgba(255,255,255,.04));border:1px solid rgba(243,210,122,.4);border-radius:30px;padding:36px;box-shadow:0 34px 90px rgba(0,0,0,.45);max-width:920px;margin:auto}
+.progressWrap{margin-bottom:26px}.progressTop{display:flex;justify-content:space-between;gap:14px;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2)}
+.progressBar{height:9px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:10px}
+.progressBar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--gold2));border-radius:999px;transition:width .45s}
+.fstep{display:none}.fstep.on{display:block;animation:fadeUp .45s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.fstep h3{font-family:Fraunces,serif;font-size:30px;margin-bottom:6px}.fstep .stepLead{color:var(--mut);margin-bottom:10px}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(3,12,24,.6);cursor:pointer;font-size:14.5px;font-weight:600;margin:0}
+.pill input{width:auto;accent-color:var(--gold);margin:0}
+.pill:has(input:checked){border-color:var(--gold);background:rgba(217,169,63,.18);color:#fff}
+.consent{display:flex;gap:13px;align-items:flex-start;padding:18px;border:1px solid var(--line);border-radius:18px;background:rgba(3,12,24,.55);margin-top:16px;cursor:pointer}
+.consent input{width:22px;height:22px;flex:0 0 auto;accent-color:var(--gold);margin-top:2px}
+.consent span{font-size:15px;color:#e6eef5}
+.formNav{display:flex;justify-content:space-between;gap:14px;margin-top:30px;flex-wrap:wrap}
+.formNav .btn{border:0;cursor:pointer;font-family:inherit;font-size:16px}
+.btn:disabled{opacity:.55;cursor:wait;transform:none}
+.err{display:none;margin-top:18px;padding:15px 18px;border-radius:16px;background:rgba(255,90,90,.14);border:1px solid rgba(255,120,120,.55);color:#ffd9d9;font-size:14.5px}
+.err.on{display:block}
+.reviewBox{background:rgba(3,12,24,.66);border:1px solid var(--line);border-radius:20px;padding:8px 24px;margin-top:14px}
+.successBox{display:none;text-align:center;padding:26px 6px}.successBox.on{display:block}
+.successBox .big{font-size:56px}.successBox h3{font-family:Fraunces,serif;font-size:32px;margin:10px 0}
+.summaryPre{white-space:pre-wrap;text-align:left;background:rgba(3,12,24,.7);border:1px solid var(--line);border-radius:16px;padding:18px;font-size:13.5px;color:#dbe6ef;max-height:320px;overflow:auto;margin:18px 0;font-family:ui-monospace,monospace}
+@media(max-width:700px){.fieldGrid{grid-template-columns:1fr}.formShell{padding:24px 18px}.formNav .btn{flex:1;text-align:center}}
 @media(max-width:900px){.links{display:none}.trustGrid,.g4{grid-template-columns:repeat(2,1fr)}.g3,.g2,.calc{grid-template-columns:1fr}section{padding:68px 0}}
 @media(max-width:540px){.trustGrid,.g4{grid-template-columns:1fr}.hero{padding-top:112px}.brand span{font-size:13px}.calc{padding:24px}}
 </style></head><body>
@@ -124,20 +161,30 @@ footer{padding:52px 0 64px;border-top:1px solid var(--line);color:var(--mut);fon
 <div class="kicker" data-i="calcK"></div><h2 data-i="calcH"></h2><p class="slead" data-i="calcLead"></p>
 <div class="calc reveal">
 <div>
-<label data-i="cAmt"></label><input id="amt" type="number" min="0" value="50000">
-<label data-i="cTotal"></label><input id="total" type="number" min="0" value="65000">
-<label data-i="cPay"></label><input id="pay" type="number" min="0" value="650">
-<label data-i="cFreq"></label><select id="freq"><option value="daily" data-i="cDaily"></option><option value="weekly" data-i="cWeekly"></option><option value="monthly" data-i="cMonthly"></option></select>
-<label data-i="cSlow"></label><input id="slow" type="number" min="0" value="25000">
+<label><span data-i="eAmt"></span> <b id="eAmtVal" style="color:var(--gold2)"></b></label>
+<input id="eAmt" type="range" min="5000" max="250000" step="5000" value="50000">
+<label data-i="eRev"></label><input id="eRev" type="number" min="0" step="1000" value="30000">
+<label data-i="eYears"></label><select id="eYears">
+<option value="under_6_months" data-i="y1"></option><option value="6_12_months" data-i="y2"></option>
+<option value="1_2_years" selected data-i="y3"></option><option value="2_5_years" data-i="y4"></option><option value="5_plus_years" data-i="y5"></option></select>
+<label><span data-i="ePay"></span> <b id="ePayVal" style="color:var(--gold2)"></b></label>
+<input id="ePay" type="range" min="250" max="10000" step="250" value="1500">
+<label data-i="ePurpose"></label><select id="ePurpose">
+<option value="payroll" data-i="puPayroll"></option><option value="materials" data-i="puMaterials"></option>
+<option value="equipment" data-i="puEquipment"></option><option value="truck_vehicle" data-i="puTruck"></option>
+<option value="inventory" data-i="puInventory"></option><option value="expansion" data-i="puExpansion"></option>
+<option value="refinance_debt" data-i="puRefinance"></option><option value="other" data-i="puOther"></option></select>
 </div>
 <div class="result">
-<div class="rrow"><span data-i="rCost"></span><b id="rCost">—</b></div>
-<div class="rrow"><span data-i="rPct"></span><b id="rPct">—</b></div>
-<div class="rrow"><span data-i="rCount"></span><b id="rCount">—</b></div>
-<div class="rrow"><span data-i="rMonthly"></span><b id="rMonthly">—</b></div>
-<div class="rrow"><span data-i="rSlowPct"></span><b id="rSlowPct">—</b></div>
-<div class="warnBox" id="calcWarn"></div>
+<div class="rrow"><span data-i="rPayPct"></span><b id="rPayPct">—</b></div>
+<div class="rrow"><span data-i="rSlowRev"></span><b id="rSlowRev">—</b></div>
+<div class="rrow"><span data-i="rSlowPct2"></span><b id="rSlowPct2">—</b></div>
+<div class="rrow"><span data-i="rAmtRev"></span><b id="rAmtRev">—</b></div>
+<div class="scoreBar"><i id="scoreFill" style="width:0%"></i></div>
+<div class="rrow" style="border:0"><span data-i="rScore"></span><b id="rScore">—</b></div>
+<div class="bandBox" id="bandBox"><b id="bandTitle"></b><span id="bandText"></span></div>
 <p style="color:var(--mut);font-size:13px;margin-top:14px" data-i="calcNote"></p>
+<div class="cta" style="margin-bottom:0"><button class="btn gold" id="calcToForm" type="button" data-i="calcCta" style="border:0;cursor:pointer;font-family:inherit;font-size:16px"></button></div>
 </div></div></div></section>
 
 <section id="after"><div class="wrap">
@@ -161,14 +208,78 @@ footer{padding:52px 0 64px;border-top:1px solid var(--line);color:var(--mut);fon
 
 <section id="contact" class="contact"><div class="wrap">
 <div class="kicker" data-i="conK"></div><h2 data-i="conH"></h2><p class="slead" data-i="conLead"></p>
-<div class="grid g2">
-<div class="card reveal"><h3 data-i="conListH"></h3><ul class="checklist" style="margin-top:16px">
-<li data-i="cl1"></li><li data-i="cl2"></li><li data-i="cl3"></li><li data-i="cl4"></li><li data-i="cl5"></li><li data-i="cl6"></li></ul>
-<div class="cta"><a class="btn gold" href="mailto:hello@kaptafunding.com">hello@kaptafunding.com</a>
-<a class="btn glass" href="https://www.instagram.com/kaptafunding" target="_blank" rel="noopener">Instagram @kaptafunding</a></div></div>
-<div class="card never reveal"><h3 data-i="neverH"></h3><p style="margin-top:12px" data-i="never"></p>
-<p style="margin-top:16px" data-i="privacy"></p></div>
-</div></div></section>
+<div class="formShell reveal">
+<form id="intakeForm" novalidate>
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+<div id="formMain">
+<div class="progressWrap"><div class="progressTop"><span id="progressLabel"></span><span id="progressPct"></span></div>
+<div class="progressBar"><i id="progressFill" style="width:16.6%"></i></div></div>
+<div class="fstep" data-step="1"><h3 data-i="st1h"></h3><p class="stepLead" data-i="st1lead"></p><div class="fieldGrid">
+<div class=""><label><span data-i="fFullName"></span> <span class="req">*</span></label><input name="full_name" type="text" autocomplete="name" required></div>
+<div class=""><label><span data-i="fLegalName"></span> <span class="req">*</span></label><input name="business_legal_name" type="text" autocomplete="organization" required></div>
+<div class=""><label><span data-i="fDba"></span></label><input name="dba" type="text" ></div>
+<div class=""><label><span data-i="fEmail"></span> <span class="req">*</span></label><input name="email" type="email" autocomplete="email" required></div>
+<div class=""><label><span data-i="fPhone"></span></label><input name="phone" type="tel" autocomplete="tel"></div>
+<div class=""><label><span data-i="fPrefContact"></span></label><select name="preferred_contact" ><option value="" data-i="optChoose"></option><option value="email" data-i="pcEmail"></option><option value="phone" data-i="pcPhone"></option><option value="instagram_dm" data-i="pcDm"></option></select></div>
+<div class=""><label><span data-i="fBestTime"></span></label><select name="best_time" ><option value="" data-i="optChoose"></option><option value="morning" data-i="btMorning"></option><option value="afternoon" data-i="btAfternoon"></option><option value="evening" data-i="btEvening"></option><option value="anytime" data-i="btAnytime"></option></select></div>
+<div class=""><label><span data-i="fPrefLang"></span></label><select name="preferred_language"><option value="en">English</option><option value="pt">Português</option><option value="es">Español</option></select></div>
+</div><p class="hint" data-i="phoneHint"></p></div><div class="fstep" data-step="2"><h3 data-i="st2h"></h3><p class="stepLead" data-i="st2lead"></p><div class="fieldGrid">
+<div class=""><label><span data-i="fIndustry"></span> <span class="req">*</span></label><select name="industry" required><option value="" data-i="optChoose"></option><option value="contractor_construction" data-i="indContractor"></option><option value="pool" data-i="indPool"></option><option value="cleaning" data-i="indCleaning"></option><option value="trucking" data-i="indTrucking"></option><option value="restaurant_food" data-i="indRestaurant"></option><option value="retail_shop" data-i="indRetail"></option><option value="other" data-i="puOther"></option></select></div>
+<div class=""><label><span data-i="fIndustryOther"></span></label><input name="industry_other" type="text" ></div>
+<div class=""><label><span data-i="fCity"></span> <span class="req">*</span></label><input name="city" type="text" autocomplete="address-level2" required></div>
+<div class=""><label><span data-i="fState"></span> <span class="req">*</span></label><input name="state" type="text" value="FL" maxlength="2" required></div>
+<div class=""><label><span data-i="fEntity"></span></label><select name="entity_type" ><option value="" data-i="optChoose"></option><option value="llc" data-i="enLlc"></option><option value="corporation" data-i="enCorp"></option><option value="sole_proprietor" data-i="enSole"></option><option value="partnership" data-i="enPartner"></option><option value="not_formed_yet" data-i="enNotFormed"></option><option value="not_sure" data-i="optNotSure"></option></select></div>
+<div class=""><label><span data-i="fYears"></span> <span class="req">*</span></label><select name="years_in_business" required><option value="" data-i="optChoose"></option><option value="under_6_months" data-i="y1"></option><option value="6_12_months" data-i="y2"></option><option value="1_2_years" data-i="y3"></option><option value="2_5_years" data-i="y4"></option><option value="5_plus_years" data-i="y5"></option></select></div>
+<div class=""><label><span data-i="fEmployees"></span></label><select name="employees" ><option value="" data-i="optChoose"></option><option value="just_me" data-i="emp1"></option><option value="2_5" data-i="emp2"></option><option value="6_10" data-i="emp3"></option><option value="11_25" data-i="emp4"></option><option value="26_plus" data-i="emp5"></option></select></div>
+<div class=""><label><span data-i="fOwnerPct"></span></label><input name="owner_percent" type="number" min="0" max="100" step="1"></div>
+<div class=""><label><span data-i="fIsOwner"></span></label><select name="is_owner" ><option value="" data-i="optChoose"></option><option value="yes_owner" data-i="ownYes"></option><option value="partner" data-i="ownPartner"></option><option value="no" data-i="optNo"></option></select></div>
+<div class=""><label><span data-i="fWebsite"></span></label><input name="website_social" type="text" placeholder="instagram.com/..."></div>
+</div></div><div class="fstep" data-step="3"><h3 data-i="st3h"></h3><p class="stepLead" data-i="st3lead"></p><div class="fieldGrid">
+<div class=""><label><span data-i="fMonthlyRange"></span> <span class="req">*</span></label><select name="monthly_revenue_range" required><option value="" data-i="optChoose"></option><option value="under_10000" data-i="rv1"></option><option value="10000_24999" data-i="rv2"></option><option value="25000_49999" data-i="rv3"></option><option value="50000_99999" data-i="rv4"></option><option value="100000_plus" data-i="rv5"></option></select></div>
+<div class=""><label><span data-i="fMonthlyExact"></span></label><input name="monthly_revenue_exact" type="number" min="0" step="100"></div>
+<div class=""><label><span data-i="fAnnualRange"></span></label><select name="annual_revenue_range" ><option value="" data-i="optChoose"></option><option value="under_100000" data-i="ar1"></option><option value="100000_299999" data-i="ar2"></option><option value="300000_599999" data-i="ar3"></option><option value="600000_999999" data-i="ar4"></option><option value="1000000_plus" data-i="ar5"></option></select></div>
+<div class=""><label><span data-i="fAmountRange"></span> <span class="req">*</span></label><select name="amount_needed_range" required><option value="" data-i="optChoose"></option><option value="under_10000" data-i="am1"></option><option value="10000_24999" data-i="am2"></option><option value="25000_49999" data-i="am3"></option><option value="50000_99999" data-i="am4"></option><option value="100000_249999" data-i="am5"></option><option value="250000_plus" data-i="am6"></option></select></div>
+<div class=""><label><span data-i="fAmountExact"></span></label><input name="amount_needed_exact" type="number" min="0" step="500"></div>
+<div class=""><label><span data-i="fTimeline"></span></label><select name="timeline" ><option value="" data-i="optChoose"></option><option value="asap" data-i="tlAsap"></option><option value="2_4_weeks" data-i="tlWeeks"></option><option value="1_3_months" data-i="tlMonths"></option><option value="just_exploring" data-i="tlExploring"></option></select></div>
+<div class="full"><label><span data-i="fPurpose"></span> <span class="req">*</span></label><div class="pills"><label class="pill"><input type="checkbox" name="purpose" value="payroll"><span data-i="puPayroll"></span></label><label class="pill"><input type="checkbox" name="purpose" value="materials"><span data-i="puMaterials"></span></label><label class="pill"><input type="checkbox" name="purpose" value="equipment"><span data-i="puEquipment"></span></label><label class="pill"><input type="checkbox" name="purpose" value="truck_vehicle"><span data-i="puTruck"></span></label><label class="pill"><input type="checkbox" name="purpose" value="inventory"><span data-i="puInventory"></span></label><label class="pill"><input type="checkbox" name="purpose" value="expansion"><span data-i="puExpansion"></span></label><label class="pill"><input type="checkbox" name="purpose" value="refinance_debt"><span data-i="puRefinance"></span></label><label class="pill"><input type="checkbox" name="purpose" value="other"><span data-i="puOther"></span></label></div></div>
+<div class="full"><label><span data-i="fPurposeOther"></span></label><input name="purpose_other" type="text" ></div>
+<div class=""><label><span data-i="fExistingDebt"></span></label><select name="existing_business_debt" ><option value="" data-i="optChoose"></option><option value="yes" data-i="optYes"></option><option value="no" data-i="optNo"></option></select></div>
+<div class=""><label><span data-i="fDebtType"></span></label><select name="existing_debt_type" ><option value="" data-i="optChoose"></option><option value="term_loan" data-i="dtTerm"></option><option value="line_of_credit" data-i="dtLoc"></option><option value="mca_revenue_based" data-i="dtMca"></option><option value="equipment" data-i="puEquipment"></option><option value="credit_cards" data-i="dtCards"></option><option value="other" data-i="puOther"></option><option value="none" data-i="optNone"></option></select></div>
+<div class=""><label><span data-i="fDebtBurden"></span></label><select name="existing_payment_burden" ><option value="" data-i="optChoose"></option><option value="under_500" data-i="pr1"></option><option value="500_999" data-i="pr2"></option><option value="1000_1999" data-i="pr3"></option><option value="2000_3499" data-i="pr4"></option><option value="3500_4999" data-i="pr5"></option><option value="5000_plus" data-i="pr6"></option><option value="not_sure" data-i="optNotSure"></option></select></div>
+<div class=""><label><span data-i="fBankAcct"></span></label><select name="business_bank_account" ><option value="" data-i="optChoose"></option><option value="yes" data-i="optYes"></option><option value="no" data-i="optNo"></option><option value="not_sure" data-i="optNotSure"></option></select></div>
+<div class=""><label><span data-i="fTaxes"></span></label><select name="taxes_filed" ><option value="" data-i="optChoose"></option><option value="yes" data-i="optYes"></option><option value="no" data-i="optNo"></option><option value="not_sure" data-i="optNotSure"></option></select></div>
+</div></div><div class="fstep" data-step="4"><h3 data-i="st4h"></h3><p class="stepLead" data-i="st4lead"></p><div class="fieldGrid">
+<div class=""><label><span data-i="fCredit"></span></label><select name="credit_range" ><option value="" data-i="optChoose"></option><option value="below_550" data-i="cr1"></option><option value="550_649" data-i="cr2"></option><option value="650_699" data-i="cr3"></option><option value="700_plus" data-i="cr4"></option><option value="prefer_not_say" data-i="cr5"></option></select></div>
+<div class=""><label><span data-i="fCollateral"></span></label><select name="collateral_available" ><option value="" data-i="optChoose"></option><option value="yes" data-i="optYes"></option><option value="no" data-i="optNo"></option><option value="not_sure" data-i="optNotSure"></option></select></div>
+<div class="full"><label><span data-i="fCollateralDesc"></span></label><input name="collateral_description" type="text" ></div>
+<div class="full"><label data-i="fInterested"></label><div class="pills"><label class="pill"><input type="checkbox" name="interested_types" value="term_loan"><span data-i="itTerm"></span></label><label class="pill"><input type="checkbox" name="interested_types" value="line_of_credit"><span data-i="itLoc"></span></label><label class="pill"><input type="checkbox" name="interested_types" value="sba"><span data-i="itSba"></span></label><label class="pill"><input type="checkbox" name="interested_types" value="equipment"><span data-i="puEquipment"></span></label><label class="pill"><input type="checkbox" name="interested_types" value="working_capital"><span data-i="itWc"></span></label><label class="pill"><input type="checkbox" name="interested_types" value="not_sure"><span data-i="optNotSure"></span></label></div></div>
+<div class=""><label><span data-i="fComfortPay"></span></label><select name="comfortable_payment_range" ><option value="" data-i="optChoose"></option><option value="under_500" data-i="pr1"></option><option value="500_999" data-i="pr2"></option><option value="1000_1999" data-i="pr3"></option><option value="2000_3499" data-i="pr4"></option><option value="3500_4999" data-i="pr5"></option><option value="5000_plus" data-i="pr6"></option><option value="not_sure" data-i="optNotSure"></option></select></div>
+<div class="full"><label data-i="fChallenge"></label><textarea name="biggest_challenge" maxlength="600"></textarea></div>
+<div class="full"><label data-i="fAnything"></label><textarea name="anything_else" maxlength="600"></textarea></div>
+</div></div><div class="fstep" data-step="5"><h3 data-i="st5h"></h3><p class="stepLead" data-i="st5lead"></p>
+<div class="card never" style="margin-top:14px"><h3 data-i="neverH"></h3><p style="margin-top:10px" data-i="never"></p></div>
+<label class="consent"><input type="checkbox" name="consent_contact" value="yes" required><span data-i="consentContact"></span></label>
+<label class="consent"><input type="checkbox" name="consent_share" value="yes" required><span data-i="consentShare"></span></label>
+<p class="hint" style="margin-top:16px" data-i="privacy"></p>
+<p class="hint" data-i="draftNote"></p></div><div class="fstep" data-step="6"><h3 data-i="st6h"></h3><p class="stepLead" data-i="st6lead"></p>
+<div class="reviewBox" id="reviewBox"></div>
+<p class="hint" style="margin-top:14px" data-i="reviewNote"></p></div>
+<div class="err" id="formErr"></div>
+<div class="formNav">
+<button class="btn glass" type="button" id="btnBack" data-i="btnBack"></button>
+<button class="btn gold" type="button" id="btnNext" data-i="btnNext"></button>
+<button class="btn gold" type="submit" id="btnSubmit" data-i="btnSubmit" style="display:none"></button>
+</div>
+<p class="hint" style="text-align:center;margin-top:18px"><span data-i="orReach"></span>
+<a href="mailto:hello@kaptafunding.com" style="color:var(--gold2);font-weight:700">hello@kaptafunding.com</a> ·
+<a href="https://www.instagram.com/kaptafunding" target="_blank" rel="noopener" style="color:var(--gold2);font-weight:700">Instagram @kaptafunding</a></p>
+</div>
+<div class="successBox" id="successBox">
+<div class="big">✅</div><h3 data-i="successH"></h3><p data-i="successText" style="color:var(--mut)"></p>
+<pre class="summaryPre" id="successSummary"></pre>
+<div class="cta" style="justify-content:center"><button class="btn glass" type="button" id="btnCopy" data-i="btnCopy" style="border:1px solid rgba(255,255,255,.28);cursor:pointer;font-family:inherit"></button></div>
+</div>
+</form></div></div></section>
 </main>
 <footer><div class="wrap">
 <p><b style="color:#fff">KAPTA CAPITAL</b> — Business Funding Connections · South Florida · EN/PT/ES</p>
@@ -204,13 +315,13 @@ o4h:"SBA loans",o4:"Government-backed, often the best rates and longest terms �
 o5h:"Invoice / receivables financing",o5:"Turn unpaid invoices into cash now instead of waiting 30–60 days to get paid.",
 o6tag:"⚠ Expensive — last resort",o6h:"Merchant cash advance (MCA)",o6:"Fast, but often very expensive, with daily or weekly payments that can crush cash flow. We will never push this first, and we will show you the total payback math before you ever consider it.",
 calcK:"Total-payback calculator",calcH:"Before you sign any offer, check this math.",calcLead:"Educational only — not a quote, not an offer. Enter any offer you receive, from anyone, and see what it really costs.",
-cAmt:"Amount you receive ($)",cTotal:"Total you must pay back ($)",cPay:"Payment amount ($)",cFreq:"How often?",cDaily:"Daily (business days)",cWeekly:"Weekly",cMonthly:"Monthly",cSlow:"Your slowest month revenue ($)",
-rCost:"Total cost of the money",rPct:"Cost as % of amount received",rCount:"Number of payments",rMonthly:"≈ Monthly payment burden",rSlowPct:"Share of a slow month's revenue",
+
+
 calcNote:"Rule of thumb: if the payment only works in your best month, it does not work. Run the slow-month test on every offer.",
-warnOk:"✓ This payment looks survivable in a slow month on these numbers — still compare total cost against other options before signing.",
-warnMid:"⚠ Careful: this payment eats a big share of a slow month. One bad month could put you behind.",
-warnBad:"🚨 Danger: this payment would take most of a slow month's revenue before payroll, materials or rent. Think very hard before signing anything like this.",
-warnInvalid:"Enter an amount received, a total payback higher than it, and a payment to see the math.",
+
+
+
+
 afterK:"After you contact us",afterH:"What happens next — no surprises.",
 a1h:"A real conversation",a1:"We ask about your business, time operating, revenue range and what the money is for. In your language.",
 a2h:"Your permission first",a2:"Nothing is shared with any partner until you say yes. We do not sell your information.",
@@ -254,13 +365,13 @@ o4h:"Empréstimos SBA",o4:"Com garantia do governo, costumam ter as melhores tax
 o5h:"Antecipação de faturas",o5:"Transforme faturas não pagas em caixa agora, sem esperar 30–60 dias.",
 o6tag:"⚠ Caro — último recurso",o6h:"Merchant cash advance (MCA)",o6:"Rápido, mas muitas vezes muito caro, com pagamentos diários ou semanais que podem esmagar o fluxo de caixa. Nunca empurramos isso primeiro, e mostramos a conta do total antes de você considerar.",
 calcK:"Calculadora do total a pagar",calcH:"Antes de assinar qualquer oferta, confira esta conta.",calcLead:"Apenas educativa — não é cotação nem oferta. Coloque qualquer oferta que receber, de qualquer um, e veja quanto ela realmente custa.",
-cAmt:"Valor que você recebe ($)",cTotal:"Total que você deve pagar ($)",cPay:"Valor do pagamento ($)",cFreq:"Com que frequência?",cDaily:"Diário (dias úteis)",cWeekly:"Semanal",cMonthly:"Mensal",cSlow:"Faturamento do seu mês mais fraco ($)",
-rCost:"Custo total do dinheiro",rPct:"Custo como % do valor recebido",rCount:"Número de pagamentos",rMonthly:"≈ Peso mensal do pagamento",rSlowPct:"Parte do faturamento de um mês fraco",
+
+
 calcNote:"Regra prática: se o pagamento só cabe no seu melhor mês, ele não cabe. Faça o teste do mês fraco em toda oferta.",
-warnOk:"✓ Este pagamento parece suportável num mês fraco com esses números — mesmo assim compare o custo total com outras opções antes de assinar.",
-warnMid:"⚠ Cuidado: este pagamento consome uma parte grande de um mês fraco. Um mês ruim pode atrasar você.",
-warnBad:"🚨 Perigo: este pagamento levaria a maior parte do faturamento de um mês fraco, antes de folha, material ou aluguel. Pense muito antes de assinar algo assim.",
-warnInvalid:"Informe o valor recebido, um total a pagar maior que ele e um pagamento para ver a conta.",
+
+
+
+
 afterK:"Depois do contato",afterH:"O que acontece a seguir — sem surpresas.",
 a1h:"Uma conversa de verdade",a1:"Perguntamos sobre sua empresa, tempo de operação, faixa de faturamento e para que é o dinheiro. Na sua língua.",
 a2h:"Sua permissão primeiro",a2:"Nada é compartilhado com parceiro algum até você dizer sim. Não vendemos suas informações.",
@@ -304,13 +415,13 @@ o4h:"Préstamos SBA",o4:"Con respaldo del gobierno, suelen tener las mejores tas
 o5h:"Financiamiento de facturas",o5:"Convierte facturas sin pagar en efectivo ahora, sin esperar 30–60 días.",
 o6tag:"⚠ Caro — último recurso",o6h:"Merchant cash advance (MCA)",o6:"Rápido, pero a menudo muy caro, con pagos diarios o semanales que pueden aplastar el flujo de caja. Nunca lo empujamos primero, y te mostramos la cuenta del total antes de que lo consideres.",
 calcK:"Calculadora del total a pagar",calcH:"Antes de firmar cualquier oferta, revisa esta cuenta.",calcLead:"Solo educativa — no es cotización ni oferta. Pon cualquier oferta que recibas, de quien sea, y mira cuánto cuesta de verdad.",
-cAmt:"Cantidad que recibes ($)",cTotal:"Total que debes pagar ($)",cPay:"Monto del pago ($)",cFreq:"¿Con qué frecuencia?",cDaily:"Diario (días laborables)",cWeekly:"Semanal",cMonthly:"Mensual",cSlow:"Ingresos de tu mes más flojo ($)",
-rCost:"Costo total del dinero",rPct:"Costo como % de lo recibido",rCount:"Número de pagos",rMonthly:"≈ Peso mensual del pago",rSlowPct:"Parte de los ingresos de un mes flojo",
+
+
 calcNote:"Regla práctica: si el pago solo funciona en tu mejor mes, no funciona. Haz la prueba del mes flojo en cada oferta.",
-warnOk:"✓ Este pago parece soportable en un mes flojo con estos números — aun así compara el costo total con otras opciones antes de firmar.",
-warnMid:"⚠ Cuidado: este pago se come una parte grande de un mes flojo. Un mes malo puede atrasarte.",
-warnBad:"🚨 Peligro: este pago se llevaría la mayor parte de los ingresos de un mes flojo, antes de nómina, materiales o renta. Piénsalo muy bien antes de firmar algo así.",
-warnInvalid:"Ingresa la cantidad recibida, un total a pagar mayor y un pago para ver la cuenta.",
+
+
+
+
 afterK:"Después del contacto",afterH:"Qué pasa después — sin sorpresas.",
 a1h:"Una conversación real",a1:"Preguntamos por tu empresa, tiempo operando, rango de ingresos y para qué es el dinero. En tu idioma.",
 a2h:"Tu permiso primero",a2:"Nada se comparte con ningún socio hasta que digas que sí. No vendemos tu información.",
@@ -328,24 +439,198 @@ neverH:"🚫 Nunca nos envíes:",never:"SSN, fecha de nacimiento, acceso al banc
 privacy:"Privacidad: compartimos tu información básica con un socio solo con tu permiso, y no vendemos tu información.",
 foot1:"Kapta Capital no es un prestamista, banco ni agencia del gobierno, y no está afiliada a la SBA. Somos un servicio de conexión/referencia: presentamos empresas a socios de financiamiento terceros y podemos ganar una comisión si una transacción se cierra. No se cobra ningún cargo por adelantado al dueño de la empresa.",
 foot2:"Todo financiamiento está sujeto a la aprobación del socio. Términos, montos, tasas y tiempos varían y nunca están garantizados. Los merchant cash advances y el financiamiento basado en ingresos pueden ser muy caros — compara siempre el total a pagar y la frecuencia del pago antes de firmar."}};
+
+Object.assign(T.en,{"navCalc": "Funding fit", "cta2": "Check your funding fit ↓", "s1h": "You fill out the form", "s1": "One detailed form, about 3 minutes, no call needed. No sensitive documents — ever.", "qa6": "An advance repaid with daily or weekly payments, usually at a much higher total cost than a loan. It can help in a true emergency and hurt badly as a habit. Always compare the total cost and payment burden before signing — and check whether the payment survives your slowest month.", "calcK": "Funding fit estimator", "calcH": "What payment can your business actually carry?", "calcLead": "Educational estimate only — not a quote, not an offer, not approval. You tell us what you need and what payment feels comfortable; a funding partner decides real eligibility, total cost and terms.", "eAmt": "Amount you are looking for", "eRev": "Approximate monthly revenue ($)", "eYears": "Time in business", "ePay": "Comfortable monthly payment", "ePurpose": "What is the money for?", "y1": "Less than 6 months", "y2": "6–12 months", "y3": "1–2 years", "y4": "2–5 years", "y5": "5+ years", "puPayroll": "Payroll", "puMaterials": "Materials", "puEquipment": "Equipment", "puTruck": "Truck / vehicle", "puInventory": "Inventory", "puExpansion": "Expansion", "puRefinance": "Refinance debt", "puOther": "Other", "rPayPct": "Payment as share of monthly revenue", "rSlowRev": "Slow-month revenue (−30%)", "rSlowPct2": "Payment as share of a slow month", "rAmtRev": "Amount vs. monthly revenue", "rScore": "Readiness score (educational)", "calcNote": "Many partner programs look for 1+ year in business and around $25,000+/month revenue. This estimator uses that reality — it does not promise any partner will approve you.", "calcCta": "Continue to the full form →", "bandStrong": "Stronger fit", "bandStrongT": "Your time in business, revenue and comfortable payment line up with what many partners look for. Fill out the full form and, with your permission, we can look for a match. Still subject to partner approval.", "bandPossible": "Possible fit", "bandPossibleT": "Some pieces line up and some may be tight. The full form gives us the detail to check honestly — including whether a smaller amount or waiting is smarter.", "bandWait": "Probably wait / build first", "bandWaitT": "On these numbers, funding right now would likely be limited or very expensive. Building revenue and time in business first usually gets you better options. You can still send the form and we will tell you plainly.", "conK": "Full intake form", "conH": "Tell us everything once. No call needed.", "conLead": "About 3 minutes. Good questions, full detail — so we can understand exactly what you are looking for and look for the right funding match without calling you.", "optChoose": "Choose…", "optYes": "Yes", "optNo": "No", "optNotSure": "Not sure", "optNone": "None", "st1h": "1 · Contact", "st1lead": "Who are you and how should we reply?", "fFullName": "Your full name", "fLegalName": "Business legal name", "fDba": "DBA / trade name (if different)", "fEmail": "Email", "fPhone": "Your phone (optional)", "fPrefContact": "Preferred contact method", "pcEmail": "Email", "pcPhone": "Phone", "pcDm": "Instagram DM", "fBestTime": "Best time to reach you", "btMorning": "Morning", "btAfternoon": "Afternoon", "btEvening": "Evening", "btAnytime": "Anytime", "fPrefLang": "Preferred language", "phoneHint": "Your phone is optional. We never publish it and never share your basic information without your permission below.", "st2h": "2 · Your business", "st2lead": "What you do, where, and how long you have been doing it.", "fIndustry": "Industry", "indContractor": "Contractor / construction", "indPool": "Pool company", "indCleaning": "Cleaning company", "indTrucking": "Trucking / owner-operator", "indRestaurant": "Restaurant / food", "indRetail": "Retail / shop", "fIndustryOther": "Industry (if other)", "fCity": "City", "fState": "State", "fEntity": "Entity type", "enLlc": "LLC", "enCorp": "Corporation", "enSole": "Sole proprietor", "enPartner": "Partnership", "enNotFormed": "Not formed yet", "fYears": "Time in business", "fEmployees": "Employees", "emp1": "Just me", "emp2": "2–5", "emp3": "6–10", "emp4": "11–25", "emp5": "26+", "fOwnerPct": "Your ownership % (if known)", "fIsOwner": "Are you an owner?", "ownYes": "Yes, owner", "ownPartner": "Partner / co-owner", "fWebsite": "Website or social profile (optional)", "st3h": "3 · The money", "st3lead": "Revenue, amount, purpose — ranges are fine, exact numbers help if you know them.", "fMonthlyRange": "Monthly revenue range", "rv1": "Under $10,000", "rv2": "$10,000–$24,999", "rv3": "$25,000–$49,999", "rv4": "$50,000–$99,999", "rv5": "$100,000+", "fMonthlyExact": "Approx. monthly revenue, exact if known ($)", "fAnnualRange": "Annual revenue range", "ar1": "Under $100,000", "ar2": "$100,000–$299,999", "ar3": "$300,000–$599,999", "ar4": "$600,000–$999,999", "ar5": "$1,000,000+", "fAmountRange": "Amount you are looking for", "am1": "Under $10,000", "am2": "$10,000–$24,999", "am3": "$25,000–$49,999", "am4": "$50,000–$99,999", "am5": "$100,000–$249,999", "am6": "$250,000+", "fAmountExact": "Exact amount if known ($)", "fTimeline": "How soon do you need it?", "tlAsap": "As soon as possible", "tlWeeks": "2–4 weeks", "tlMonths": "1–3 months", "tlExploring": "Just exploring", "fPurpose": "What will the money be used for? (choose all that apply)", "fPurposeOther": "Purpose detail (optional)", "fExistingDebt": "Existing business debt / funding?", "fDebtType": "Type of existing debt", "dtTerm": "Term loan", "dtLoc": "Line of credit", "dtMca": "MCA / revenue-based", "dtCards": "Business credit cards", "fDebtBurden": "Existing monthly payment burden", "pr1": "Under $500/mo", "pr2": "$500–$999/mo", "pr3": "$1,000–$1,999/mo", "pr4": "$2,000–$3,499/mo", "pr5": "$3,500–$4,999/mo", "pr6": "$5,000+/mo", "fBankAcct": "Business bank account?", "fTaxes": "Business taxes filed?", "st4h": "4 · Fit details", "st4lead": "Optional but powerful — this is what helps match you to the right option instead of the first option.", "fCredit": "Your approximate credit range (optional)", "cr1": "Below 550", "cr2": "550–649", "cr3": "650–699", "cr4": "700+", "cr5": "Prefer not to say", "fCollateral": "Equipment / collateral available?", "fCollateralDesc": "What equipment or collateral? (optional)", "fInterested": "Funding types you are interested in", "itTerm": "Term loan", "itLoc": "Line of credit", "itSba": "SBA", "itWc": "Working capital", "fComfortPay": "Comfortable monthly payment range", "fChallenge": "Biggest challenge in the business right now?", "fAnything": "Anything else we should know?", "st5h": "5 · Permission", "st5lead": "Nothing happens without your yes. Read this before submitting.", "consentContact": "I agree Kapta Capital may contact me about my request by my preferred method. This is not a loan application and guarantees no offer.", "consentShare": "I agree Kapta Capital may share my basic information above with funding partner(s) to look for a match. I understand Kapta Capital is not a lender, may earn a commission if a deal funds, and charges no upfront fee.", "draftNote": "Your draft is saved only on this device while you fill the form, so you do not lose your answers.", "st6h": "6 · Review & send", "st6lead": "Check everything once. Then send — no call needed.", "reviewNote": "Submitting sends this information to Kapta Capital for review and matching. A funding partner makes all eligibility, cost and approval decisions.", "btnBack": "← Back", "btnNext": "Continue →", "btnSubmit": "Send my information ✓", "stepOf": "Step {a} of {b}", "errRequired": "Please complete the required fields marked * on this step (and choose at least one purpose / check both permission boxes where shown).", "errEmail": "Please enter a valid email so we can reply.", "sending": "Sending…", "successH": "Received. Thank you.", "successText": "Your information is in. What happens next: we review fit, and with the permission you gave, look for a funding partner match. We reply by your preferred method in your language. No upfront fee, no approval promised — the partner decides. Keep a copy of your summary below.", "btnCopy": "Copy my summary", "copied": "Copied ✓", "failText": "Sending failed. No problem — copy your summary and email it to hello@kaptafunding.com, or tap the email button below. Your answers are not lost.", "btnEmailFallback": "Email my summary instead", "orReach": "Prefer email or DM?"});
+Object.assign(T.pt,{"navCalc": "Encaixe", "cta2": "Veja seu encaixe ↓", "s1h": "Você preenche o formulário", "s1": "Um formulário detalhado, cerca de 3 minutos, sem precisar de ligação. Nenhum documento sensível — nunca.", "qa6": "Uma antecipação paga com pagamentos diários ou semanais, geralmente com custo total bem maior que um empréstimo. Pode ajudar numa emergência real e prejudicar muito como hábito. Sempre compare o custo total e o peso do pagamento antes de assinar — e veja se o pagamento cabe no seu mês mais fraco.", "calcK": "Estimador de encaixe", "calcH": "Que pagamento sua empresa realmente aguenta?", "calcLead": "Estimativa apenas educativa — não é cotação, oferta nem aprovação. Você diz quanto precisa e que pagamento é confortável; um parceiro decide elegibilidade, custo total e termos reais.", "eAmt": "Valor que você procura", "eRev": "Faturamento mensal aproximado ($)", "eYears": "Tempo de empresa", "ePay": "Pagamento mensal confortável", "ePurpose": "Para que é o dinheiro?", "y1": "Menos de 6 meses", "y2": "6–12 meses", "y3": "1–2 anos", "y4": "2–5 anos", "y5": "5+ anos", "puPayroll": "Folha de pagamento", "puMaterials": "Material", "puEquipment": "Equipamentos", "puTruck": "Caminhão / veículo", "puInventory": "Estoque", "puExpansion": "Expansão", "puRefinance": "Refinanciar dívida", "puOther": "Outro", "rPayPct": "Pagamento como parte do faturamento mensal", "rSlowRev": "Faturamento de mês fraco (−30%)", "rSlowPct2": "Pagamento como parte de um mês fraco", "rAmtRev": "Valor vs. faturamento mensal", "rScore": "Pontuação de prontidão (educativa)", "calcNote": "Muitos programas de parceiros pedem 1+ ano de empresa e cerca de $25.000+/mês de faturamento. Este estimador usa essa realidade — não promete aprovação de parceiro algum.", "calcCta": "Continuar para o formulário completo →", "bandStrong": "Encaixe mais forte", "bandStrongT": "Seu tempo de empresa, faturamento e pagamento confortável combinam com o que muitos parceiros procuram. Preencha o formulário completo e, com sua permissão, procuramos um parceiro. Ainda sujeito à aprovação do parceiro.", "bandPossible": "Encaixe possível", "bandPossibleT": "Algumas peças combinam e outras podem estar apertadas. O formulário completo nos dá o detalhe para avaliar com honestidade — inclusive se um valor menor ou esperar é mais inteligente.", "bandWait": "Provavelmente esperar / construir primeiro", "bandWaitT": "Com esses números, financiamento agora provavelmente seria limitado ou muito caro. Construir faturamento e tempo de empresa primeiro costuma trazer opções melhores. Você ainda pode enviar o formulário e diremos com clareza.", "conK": "Formulário completo", "conH": "Conte tudo uma vez. Sem precisar de ligação.", "conLead": "Cerca de 3 minutos. Boas perguntas, detalhe completo — para entendermos exatamente o que você procura e buscarmos o parceiro certo sem ligar para você.", "optChoose": "Escolha…", "optYes": "Sim", "optNo": "Não", "optNotSure": "Não sei", "optNone": "Nenhuma", "st1h": "1 · Contato", "st1lead": "Quem é você e como devemos responder?", "fFullName": "Seu nome completo", "fLegalName": "Nome legal da empresa", "fDba": "Nome fantasia / DBA (se diferente)", "fEmail": "E-mail", "fPhone": "Seu telefone (opcional)", "fPrefContact": "Forma de contato preferida", "pcEmail": "E-mail", "pcPhone": "Telefone", "pcDm": "DM no Instagram", "fBestTime": "Melhor horário para falar com você", "btMorning": "Manhã", "btAfternoon": "Tarde", "btEvening": "Noite", "btAnytime": "Qualquer horário", "fPrefLang": "Língua preferida", "phoneHint": "Seu telefone é opcional. Nunca publicamos e nunca compartilhamos suas informações básicas sem sua permissão abaixo.", "st2h": "2 · Sua empresa", "st2lead": "O que você faz, onde, e há quanto tempo.", "fIndustry": "Setor", "indContractor": "Empreiteiro / construção", "indPool": "Empresa de piscina", "indCleaning": "Empresa de limpeza", "indTrucking": "Transporte / caminhoneiro", "indRestaurant": "Restaurante / alimentação", "indRetail": "Loja / varejo", "fIndustryOther": "Setor (se outro)", "fCity": "Cidade", "fState": "Estado", "fEntity": "Tipo de empresa", "enLlc": "LLC", "enCorp": "Corporation", "enSole": "Sole proprietor", "enPartner": "Partnership", "enNotFormed": "Ainda não aberta", "fYears": "Tempo de empresa", "fEmployees": "Funcionários", "emp1": "Só eu", "emp2": "2–5", "emp3": "6–10", "emp4": "11–25", "emp5": "26+", "fOwnerPct": "Sua participação % (se souber)", "fIsOwner": "Você é dono?", "ownYes": "Sim, dono", "ownPartner": "Sócio / co-dono", "fWebsite": "Site ou rede social (opcional)", "st3h": "3 · O dinheiro", "st3lead": "Faturamento, valor, finalidade — faixas servem, números exatos ajudam se você souber.", "fMonthlyRange": "Faixa de faturamento mensal", "rv1": "Abaixo de $10.000", "rv2": "$10.000–$24.999", "rv3": "$25.000–$49.999", "rv4": "$50.000–$99.999", "rv5": "$100.000+", "fMonthlyExact": "Faturamento mensal aprox., exato se souber ($)", "fAnnualRange": "Faixa de faturamento anual", "ar1": "Abaixo de $100.000", "ar2": "$100.000–$299.999", "ar3": "$300.000–$599.999", "ar4": "$600.000–$999.999", "ar5": "$1.000.000+", "fAmountRange": "Valor que você procura", "am1": "Abaixo de $10.000", "am2": "$10.000–$24.999", "am3": "$25.000–$49.999", "am4": "$50.000–$99.999", "am5": "$100.000–$249.999", "am6": "$250.000+", "fAmountExact": "Valor exato se souber ($)", "fTimeline": "Com que urgência precisa?", "tlAsap": "O quanto antes", "tlWeeks": "2–4 semanas", "tlMonths": "1–3 meses", "tlExploring": "Só explorando", "fPurpose": "Para que o dinheiro será usado? (marque todos)", "fPurposeOther": "Detalhe da finalidade (opcional)", "fExistingDebt": "Já tem dívida / financiamento da empresa?", "fDebtType": "Tipo da dívida atual", "dtTerm": "Empréstimo a prazo", "dtLoc": "Linha de crédito", "dtMca": "MCA / baseado em receita", "dtCards": "Cartões da empresa", "fDebtBurden": "Peso mensal dos pagamentos atuais", "pr1": "Abaixo de $500/mês", "pr2": "$500–$999/mês", "pr3": "$1.000–$1.999/mês", "pr4": "$2.000–$3.499/mês", "pr5": "$3.500–$4.999/mês", "pr6": "$5.000+/mês", "fBankAcct": "Conta bancária da empresa?", "fTaxes": "Impostos da empresa declarados?", "st4h": "4 · Detalhes de encaixe", "st4lead": "Opcional, mas poderoso — é isso que ajuda a combinar você com a opção certa, não a primeira opção.", "fCredit": "Sua faixa de crédito aproximada (opcional)", "cr1": "Abaixo de 550", "cr2": "550–649", "cr3": "650–699", "cr4": "700+", "cr5": "Prefiro não dizer", "fCollateral": "Equipamentos / garantia disponível?", "fCollateralDesc": "Quais equipamentos ou garantia? (opcional)", "fInterested": "Tipos de financiamento que interessam", "itTerm": "Empréstimo a prazo", "itLoc": "Linha de crédito", "itSba": "SBA", "itWc": "Capital de giro", "fComfortPay": "Faixa de pagamento mensal confortável", "fChallenge": "Maior desafio da empresa agora?", "fAnything": "Algo mais que devemos saber?", "st5h": "5 · Permissão", "st5lead": "Nada acontece sem seu sim. Leia antes de enviar.", "consentContact": "Concordo que a Kapta Capital pode me contatar sobre meu pedido pela forma preferida. Isto não é uma solicitação de empréstimo e não garante oferta alguma.", "consentShare": "Concordo que a Kapta Capital pode compartilhar minhas informações básicas acima com parceiro(s) de financiamento para procurar um encaixe. Entendo que a Kapta Capital não empresta dinheiro, pode ganhar comissão se fechar, e não cobra taxa antecipada.", "draftNote": "Seu rascunho fica salvo só neste aparelho enquanto você preenche, para não perder suas respostas.", "st6h": "6 · Revisar e enviar", "st6lead": "Confira tudo uma vez. Depois envie — sem precisar de ligação.", "reviewNote": "Enviar manda estas informações para a Kapta Capital revisar e procurar encaixe. Um parceiro toma todas as decisões de elegibilidade, custo e aprovação.", "btnBack": "← Voltar", "btnNext": "Continuar →", "btnSubmit": "Enviar minhas informações ✓", "stepOf": "Passo {a} de {b}", "errRequired": "Complete os campos obrigatórios marcados com * neste passo (e escolha ao menos uma finalidade / marque as duas permissões onde indicado).", "errEmail": "Informe um e-mail válido para podermos responder.", "sending": "Enviando…", "successH": "Recebido. Obrigado.", "successText": "Suas informações chegaram. O que acontece agora: revisamos o encaixe e, com a permissão que você deu, procuramos um parceiro de financiamento. Respondemos pela sua forma preferida, na sua língua. Sem taxa antecipada, sem aprovação prometida — quem decide é o parceiro. Guarde uma cópia do seu resumo abaixo.", "btnCopy": "Copiar meu resumo", "copied": "Copiado ✓", "failText": "O envio falhou. Sem problema — copie seu resumo e envie para hello@kaptafunding.com, ou toque no botão de e-mail abaixo. Suas respostas não se perderam.", "btnEmailFallback": "Enviar meu resumo por e-mail", "orReach": "Prefere e-mail ou DM?"});
+Object.assign(T.es,{"navCalc": "Encaje", "cta2": "Revisa tu encaje ↓", "s1h": "Completas el formulario", "s1": "Un formulario detallado, unos 3 minutos, sin necesidad de llamada. Ningún documento sensible — nunca.", "qa6": "Un adelanto pagado con pagos diarios o semanales, normalmente con un costo total mucho mayor que un préstamo. Puede ayudar en una emergencia real y dañar mucho como hábito. Compara siempre el costo total y el peso del pago antes de firmar — y revisa si el pago cabe en tu mes más flojo.", "calcK": "Estimador de encaje", "calcH": "¿Qué pago puede aguantar tu empresa de verdad?", "calcLead": "Estimación solo educativa — no es cotización, oferta ni aprobación. Tú dices cuánto necesitas y qué pago es cómodo; un socio decide elegibilidad, costo total y términos reales.", "eAmt": "Cantidad que buscas", "eRev": "Ingresos mensuales aproximados ($)", "eYears": "Tiempo en el negocio", "ePay": "Pago mensual cómodo", "ePurpose": "¿Para qué es el dinero?", "y1": "Menos de 6 meses", "y2": "6–12 meses", "y3": "1–2 años", "y4": "2–5 años", "y5": "5+ años", "puPayroll": "Nómina", "puMaterials": "Materiales", "puEquipment": "Equipos", "puTruck": "Camión / vehículo", "puInventory": "Inventario", "puExpansion": "Expansión", "puRefinance": "Refinanciar deuda", "puOther": "Otro", "rPayPct": "Pago como parte de los ingresos mensuales", "rSlowRev": "Ingresos de mes flojo (−30%)", "rSlowPct2": "Pago como parte de un mes flojo", "rAmtRev": "Cantidad vs. ingresos mensuales", "rScore": "Puntuación de preparación (educativa)", "calcNote": "Muchos programas de socios buscan 1+ año de empresa y alrededor de $25,000+/mes de ingresos. Este estimador usa esa realidad — no promete aprobación de ningún socio.", "calcCta": "Continuar al formulario completo →", "bandStrong": "Encaje más fuerte", "bandStrongT": "Tu tiempo de empresa, ingresos y pago cómodo coinciden con lo que muchos socios buscan. Completa el formulario completo y, con tu permiso, buscamos un socio. Aún sujeto a aprobación del socio.", "bandPossible": "Encaje posible", "bandPossibleT": "Algunas piezas coinciden y otras pueden estar apretadas. El formulario completo nos da el detalle para evaluar con honestidad — incluso si una cantidad menor o esperar es más inteligente.", "bandWait": "Probablemente esperar / construir primero", "bandWaitT": "Con estos números, el financiamiento ahora probablemente sería limitado o muy caro. Construir ingresos y tiempo de empresa primero suele traer mejores opciones. Aun puedes enviar el formulario y te lo diremos claramente.", "conK": "Formulario completo", "conH": "Cuéntalo todo una vez. Sin necesidad de llamada.", "conLead": "Unos 3 minutos. Buenas preguntas, detalle completo — para entender exactamente qué buscas y buscar el socio correcto sin llamarte.", "optChoose": "Elige…", "optYes": "Sí", "optNo": "No", "optNotSure": "No sé", "optNone": "Ninguna", "st1h": "1 · Contacto", "st1lead": "¿Quién eres y cómo debemos responder?", "fFullName": "Tu nombre completo", "fLegalName": "Nombre legal de la empresa", "fDba": "DBA / nombre comercial (si es distinto)", "fEmail": "Correo", "fPhone": "Tu teléfono (opcional)", "fPrefContact": "Método de contacto preferido", "pcEmail": "Correo", "pcPhone": "Teléfono", "pcDm": "DM de Instagram", "fBestTime": "Mejor horario para contactarte", "btMorning": "Mañana", "btAfternoon": "Tarde", "btEvening": "Noche", "btAnytime": "Cualquier horario", "fPrefLang": "Idioma preferido", "phoneHint": "Tu teléfono es opcional. Nunca lo publicamos y nunca compartimos tu información básica sin tu permiso abajo.", "st2h": "2 · Tu empresa", "st2lead": "Qué haces, dónde, y desde cuándo.", "fIndustry": "Sector", "indContractor": "Contratista / construcción", "indPool": "Empresa de piscinas", "indCleaning": "Empresa de limpieza", "indTrucking": "Transporte / camionero", "indRestaurant": "Restaurante / comida", "indRetail": "Tienda / comercio", "fIndustryOther": "Sector (si es otro)", "fCity": "Ciudad", "fState": "Estado", "fEntity": "Tipo de empresa", "enLlc": "LLC", "enCorp": "Corporation", "enSole": "Sole proprietor", "enPartner": "Partnership", "enNotFormed": "Aún no formada", "fYears": "Tiempo en el negocio", "fEmployees": "Empleados", "emp1": "Solo yo", "emp2": "2–5", "emp3": "6–10", "emp4": "11–25", "emp5": "26+", "fOwnerPct": "Tu participación % (si la sabes)", "fIsOwner": "¿Eres dueño?", "ownYes": "Sí, dueño", "ownPartner": "Socio / co-dueño", "fWebsite": "Sitio web o red social (opcional)", "st3h": "3 · El dinero", "st3lead": "Ingresos, cantidad, propósito — rangos sirven, números exactos ayudan si los sabes.", "fMonthlyRange": "Rango de ingresos mensuales", "rv1": "Menos de $10,000", "rv2": "$10,000–$24,999", "rv3": "$25,000–$49,999", "rv4": "$50,000–$99,999", "rv5": "$100,000+", "fMonthlyExact": "Ingresos mensuales aprox., exacto si lo sabes ($)", "fAnnualRange": "Rango de ingresos anuales", "ar1": "Menos de $100,000", "ar2": "$100,000–$299,999", "ar3": "$300,000–$599,999", "ar4": "$600,000–$999,999", "ar5": "$1,000,000+", "fAmountRange": "Cantidad que buscas", "am1": "Menos de $10,000", "am2": "$10,000–$24,999", "am3": "$25,000–$49,999", "am4": "$50,000–$99,999", "am5": "$100,000–$249,999", "am6": "$250,000+", "fAmountExact": "Cantidad exacta si la sabes ($)", "fTimeline": "¿Qué tan pronto lo necesitas?", "tlAsap": "Lo antes posible", "tlWeeks": "2–4 semanas", "tlMonths": "1–3 meses", "tlExploring": "Solo explorando", "fPurpose": "¿Para qué se usará el dinero? (marca todos)", "fPurposeOther": "Detalle del propósito (opcional)", "fExistingDebt": "¿Deuda / financiamiento empresarial existente?", "fDebtType": "Tipo de deuda actual", "dtTerm": "Préstamo a plazo", "dtLoc": "Línea de crédito", "dtMca": "MCA / basado en ingresos", "dtCards": "Tarjetas de la empresa", "fDebtBurden": "Peso mensual de pagos actuales", "pr1": "Menos de $500/mes", "pr2": "$500–$999/mes", "pr3": "$1,000–$1,999/mes", "pr4": "$2,000–$3,499/mes", "pr5": "$3,500–$4,999/mes", "pr6": "$5,000+/mes", "fBankAcct": "¿Cuenta bancaria de la empresa?", "fTaxes": "¿Impuestos de la empresa declarados?", "st4h": "4 · Detalles de encaje", "st4lead": "Opcional pero poderoso — esto ayuda a emparejarte con la opción correcta, no la primera opción.", "fCredit": "Tu rango de crédito aproximado (opcional)", "cr1": "Menos de 550", "cr2": "550–649", "cr3": "650–699", "cr4": "700+", "cr5": "Prefiero no decir", "fCollateral": "¿Equipos / garantía disponible?", "fCollateralDesc": "¿Qué equipos o garantía? (opcional)", "fInterested": "Tipos de financiamiento que te interesan", "itTerm": "Préstamo a plazo", "itLoc": "Línea de crédito", "itSba": "SBA", "itWc": "Capital de trabajo", "fComfortPay": "Rango de pago mensual cómodo", "fChallenge": "¿Mayor desafío de la empresa ahora?", "fAnything": "¿Algo más que debamos saber?", "st5h": "5 · Permiso", "st5lead": "Nada pasa sin tu sí. Lee esto antes de enviar.", "consentContact": "Acepto que Kapta Capital me contacte sobre mi solicitud por mi método preferido. Esto no es una solicitud de préstamo y no garantiza ninguna oferta.", "consentShare": "Acepto que Kapta Capital comparta mi información básica anterior con socio(s) de financiamiento para buscar un encaje. Entiendo que Kapta Capital no es un prestamista, puede ganar una comisión si se cierra, y no cobra cargo por adelantado.", "draftNote": "Tu borrador se guarda solo en este dispositivo mientras completas el formulario, para no perder tus respuestas.", "st6h": "6 · Revisar y enviar", "st6lead": "Revisa todo una vez. Luego envía — sin necesidad de llamada.", "reviewNote": "Enviar manda esta información a Kapta Capital para revisión y búsqueda de encaje. Un socio toma todas las decisiones de elegibilidad, costo y aprobación.", "btnBack": "← Atrás", "btnNext": "Continuar →", "btnSubmit": "Enviar mi información ✓", "stepOf": "Paso {a} de {b}", "errRequired": "Completa los campos obligatorios marcados con * en este paso (y elige al menos un propósito / marca ambos permisos donde se indica).", "errEmail": "Ingresa un correo válido para poder responder.", "sending": "Enviando…", "successH": "Recibido. Gracias.", "successText": "Tu información llegó. Qué pasa ahora: revisamos el encaje y, con el permiso que diste, buscamos un socio de financiamiento. Respondemos por tu método preferido, en tu idioma. Sin cargo por adelantado, sin aprobación prometida — el socio decide. Guarda una copia de tu resumen abajo.", "btnCopy": "Copiar mi resumen", "copied": "Copiado ✓", "failText": "El envío falló. Sin problema — copia tu resumen y envíalo a hello@kaptafunding.com, o toca el botón de correo abajo. Tus respuestas no se perdieron.", "btnEmailFallback": "Enviar mi resumen por correo", "orReach": "¿Prefieres correo o DM?"});
+
 let lang=localStorage.getItem('kaptaLang')||'en';
 const $=id=>document.getElementById(id);
 const money=n=>'$'+Math.round(n).toLocaleString('en-US');
-function calc(){
- const t=T[lang],amt=+$('amt').value,total=+$('total').value,pay=+$('pay').value,slow=+$('slow').value,f=$('freq').value;
- if(!(amt>0&&total>amt&&pay>0)){$('calcWarn').textContent=t.warnInvalid;['rCost','rPct','rCount','rMonthly','rSlowPct'].forEach(i=>$(i).textContent='—');return}
- const cost=total-amt,count=Math.ceil(total/pay),perMonth=f==='daily'?pay*21.7:f==='weekly'?pay*4.33:pay;
- $('rCost').textContent=money(cost);$('rPct').textContent=(cost/amt*100).toFixed(0)+'%';
- $('rCount').textContent=count;$('rMonthly').textContent=money(perMonth);
- if(slow>0){const p=perMonth/slow*100;$('rSlowPct').textContent=p.toFixed(0)+'%';
-  $('calcWarn').textContent=p>=50?t.warnBad:p>=25?t.warnMid:t.warnOk;}
- else{$('rSlowPct').textContent='—';$('calcWarn').textContent=t.warnOk}
+const YEARS_VAL={under_6_months:.25,'6_12_months':.75,'1_2_years':1.5,'2_5_years':3.5,'5_plus_years':6};
+const REV_MID={under_10000:7000,'10000_24999':17500,'25000_49999':37500,'50000_99999':75000,'100000_plus':125000};
+const AMT_MID={under_10000:7500,'10000_24999':17500,'25000_49999':37500,'50000_99999':75000,'100000_249999':150000,'250000_plus':300000};
+const PAY_MID={under_500:400,'500_999':750,'1000_1999':1500,'2000_3499':2750,'3500_4999':4250,'5000_plus':6000,not_sure:0};
+function fitScore(o){
+ let sc=0; const rev=o.revenue||0, yrs=o.years||0, amt=o.amount||0, pay=o.payment||0;
+ sc+= rev>=50000?30:rev>=25000?25:rev>=15000?16:rev>=10000?10:rev>0?5:0;
+ sc+= yrs>=2?25:yrs>=1?20:yrs>=.5?10:4;
+ if(rev>0&&pay>0){const p=pay/rev; sc+= p<=.05?20:p<=.08?16:p<=.12?11:p<=.18?6:2}
+ else sc+=8;
+ if(rev>0&&amt>0){const m=amt/rev; sc+= m<=1.5?15:m<=2.5?11:m<=4?7:3}
+ else sc+=6;
+ if(o.bank==='yes')sc+=4; if(o.taxes==='yes')sc+=3;
+ if(o.credit==='700_plus')sc+=3; else if(o.credit==='650_699')sc+=2; else if(o.credit==='550_649')sc+=1;
+ if(o.debtBurden&&rev>0){const b=(PAY_MID[o.debtBurden]||0)/rev; if(b>.15)sc-=8; else if(b>.08)sc-=4}
+ return Math.max(0,Math.min(100,Math.round(sc)));
 }
+function bandOf(sc,rev,yrs){
+ if(sc>=65&&rev>=25000&&yrs>=1)return 'stronger_fit';
+ if(sc>=40&&rev>=10000)return 'possible_fit';
+ return 'probably_wait';
+}
+function pathOf(band,rev,amt,yrs){
+ if(band==='probably_wait')return 'build_revenue_first';
+ if(rev>=100000||(amt>=100000&&yrs>=2))return 'larger_established_partner_review';
+ return 'partner_review';
+}
+function estimator(){
+ const t=T[lang],amt=+$('eAmt').value,rev=+$('eRev').value,yrs=YEARS_VAL[$('eYears').value]||0,pay=+$('ePay').value;
+ $('eAmtVal').textContent=money(amt);$('ePayVal').textContent=money(pay)+'/mo';
+ if(!(rev>0)){$('rPayPct').textContent='—';return}
+ const slow=rev*.7,sc=fitScore({revenue:rev,years:yrs,amount:amt,payment:pay}),band=bandOf(sc,rev,yrs);
+ $('rPayPct').textContent=(pay/rev*100).toFixed(1)+'%';
+ $('rSlowRev').textContent=money(slow);
+ $('rSlowPct2').textContent=(pay/slow*100).toFixed(1)+'%';
+ $('rAmtRev').textContent=(amt/rev).toFixed(1)+'x';
+ $('rScore').textContent=sc+' / 100';$('scoreFill').style.width=sc+'%';
+ const box=$('bandBox');box.className='bandBox'+(band==='possible_fit'?' mid':band==='probably_wait'?' bad':'');
+ $('bandTitle').textContent=band==='stronger_fit'?t.bandStrong:band==='possible_fit'?t.bandPossible:t.bandWait;
+ $('bandText').textContent=band==='stronger_fit'?t.bandStrongT:band==='possible_fit'?t.bandPossibleT:t.bandWaitT;
+}
+['eAmt','eRev','eYears','ePay','ePurpose'].forEach(i=>$(i).addEventListener('input',estimator));
+$('calcToForm').onclick=()=>{
+ const f=$('intakeForm'),amt=+$('eAmt').value,rev=+$('eRev').value,pay=+$('ePay').value;
+ const rangeFor=(v,map)=>Object.keys(map).find(k=>{const m=map[k];return v<=m*1.4})||Object.keys(map).pop();
+ if(amt>0){f.amount_needed_range.value=rangeFor(amt,AMT_MID);f.amount_needed_exact.value=amt}
+ if(rev>0){f.monthly_revenue_range.value=rangeFor(rev,REV_MID);f.monthly_revenue_exact.value=rev}
+ f.years_in_business.value=$('eYears').value;
+ const pp=Object.keys(PAY_MID).filter(k=>k!=='not_sure').find(k=>pay<=PAY_MID[k]*1.35);
+ if(pp)f.comfortable_payment_range.value=pp;
+ const pur=$('ePurpose').value;
+ f.querySelectorAll('input[name=purpose]').forEach(c=>{if(c.value===pur)c.checked=true});
+ saveDraft();
+ document.getElementById('contact').scrollIntoView({behavior:'smooth'});
+};
+/* multi-step intake */
+const form=$('intakeForm');let step=1;const TOTAL=6;
+const DRAFT_KEY='kaptaIntakeDraft';
+function formData(){
+ const d={};new FormData(form).forEach((v,k)=>{if(d[k]!==undefined){d[k]=[].concat(d[k],v)}else d[k]=v});return d;
+}
+function saveDraft(){try{localStorage.setItem(DRAFT_KEY,JSON.stringify(formData()))}catch(e){}}
+function restoreDraft(){
+ try{const d=JSON.parse(localStorage.getItem(DRAFT_KEY)||'{}');
+  Object.entries(d).forEach(([k,v])=>{
+   form.querySelectorAll('[name="'+k+'"]').forEach(el=>{
+    if(el.type==='checkbox')el.checked=[].concat(v).includes(el.value);
+    else el.value=v;});});}catch(e){}
+}
+form.addEventListener('input',saveDraft);form.addEventListener('change',saveDraft);
+function showStep(n){
+ step=Math.max(1,Math.min(TOTAL,n));
+ document.querySelectorAll('.fstep').forEach(el=>el.classList.toggle('on',+el.dataset.step===step));
+ $('progressFill').style.width=(step/TOTAL*100)+'%';
+ $('progressPct').textContent=Math.round(step/TOTAL*100)+'%';
+ $('progressLabel').textContent=T[lang].stepOf.replace('{a}',step).replace('{b}',TOTAL);
+ $('btnBack').style.visibility=step===1?'hidden':'visible';
+ $('btnNext').style.display=step===TOTAL?'none':'';
+ $('btnSubmit').style.display=step===TOTAL?'':'none';
+ $('formErr').className='err';
+ if(step===TOTAL)renderReview();
+}
+function validateStep(n){
+ const el=document.querySelector('.fstep[data-step="'+n+'"]');let ok=true;
+ el.querySelectorAll('[required]').forEach(f=>{
+  if(f.type==='checkbox'){if(!f.checked)ok=false}
+  else if(!String(f.value||'').trim())ok=false;});
+ if(n===3&&!form.querySelector('input[name=purpose]:checked'))ok=false;
+ const em=form.email.value.trim();
+ if(n===1&&em&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){$('formErr').textContent=T[lang].errEmail;$('formErr').className='err on';return false}
+ if(!ok){$('formErr').textContent=T[lang].errRequired;$('formErr').className='err on'}
+ return ok;
+}
+$('btnNext').onclick=()=>{if(validateStep(step)){showStep(step+1);
+ document.getElementById('contact').scrollIntoView({behavior:'smooth'})}};
+$('btnBack').onclick=()=>showStep(step-1);
+const LABELS={full_name:'Full name',business_legal_name:'Business legal name',dba:'DBA',email:'Email',phone:'Phone',
+preferred_contact:'Preferred contact',best_time:'Best time',preferred_language:'Preferred language',industry:'Industry',
+industry_other:'Industry (other)',city:'City',state:'State',entity_type:'Entity type',years_in_business:'Time in business',
+employees:'Employees',owner_percent:'Ownership %',is_owner:'Owner?',website_social:'Website/social',
+monthly_revenue_range:'Monthly revenue range',monthly_revenue_exact:'Monthly revenue (approx $)',
+annual_revenue_range:'Annual revenue range',amount_needed_range:'Amount needed range',amount_needed_exact:'Amount needed ($)',
+timeline:'Timeline',purpose:'Purpose',purpose_other:'Purpose detail',existing_business_debt:'Existing business debt',
+existing_debt_type:'Existing debt type',existing_payment_burden:'Existing payment burden',
+business_bank_account:'Business bank account',taxes_filed:'Taxes filed',credit_range:'Credit range (self-reported)',
+collateral_available:'Collateral/equipment available',collateral_description:'Collateral description',
+interested_types:'Interested in',comfortable_payment_range:'Comfortable payment range',
+biggest_challenge:'Biggest challenge',anything_else:'Anything else',
+consent_contact:'Consent to contact',consent_share:'Consent to share with partner(s)'};
+function cleanData(){const d=formData();delete d._honey;return d}
+function summaryText(d,meta){
+ const lines=['KAPTA CAPITAL — INTAKE SUMMARY',''];
+ Object.entries(LABELS).forEach(([k,label])=>{
+  const v=d[k];if(v===undefined||v===''||v===null)return;
+  lines.push(label+': '+([].concat(v).join(', ')));});
+ if(meta){lines.push('','— Matching (internal) —','fit_score: '+meta.fit_score,'readiness_band: '+meta.readiness_band,'recommended_path: '+meta.recommended_path,'language: '+meta.language,'source: '+meta.source)}
+ return lines.join('\n');
+}
+function renderReview(){
+ const d=cleanData();
+ $('reviewBox').innerHTML=Object.entries(LABELS).filter(([k])=>d[k]!==undefined&&d[k]!=='')
+  .map(([k,label])=>'<div class="rrow"><span>'+label+'</span><b style="max-width:60%">'+
+   String([].concat(d[k]).join(', ')).replace(/</g,'&lt;')+'</b></div>').join('');
+}
+function computeMeta(d){
+ const rev=+(d.monthly_revenue_exact||0)||REV_MID[d.monthly_revenue_range]||0;
+ const amt=+(d.amount_needed_exact||0)||AMT_MID[d.amount_needed_range]||0;
+ const yrs=YEARS_VAL[d.years_in_business]||0;
+ const pay=PAY_MID[d.comfortable_payment_range]||0;
+ const sc=fitScore({revenue:rev,years:yrs,amount:amt,payment:pay,bank:d.business_bank_account,
+  taxes:d.taxes_filed,credit:d.credit_range,debtBurden:d.existing_payment_burden});
+ const band=bandOf(sc,rev,yrs);
+ return {fit_score:sc,readiness_band:band,recommended_path:pathOf(band,rev,amt,yrs),
+  language:d.preferred_language||lang,source:'kaptafunding.com intake form',
+  submitted_at:new Date().toISOString(),page_url:location.href};
+}
+let lastSummary='';
+form.addEventListener('submit',async e=>{
+ e.preventDefault();
+ for(let n=1;n<=5;n++){if(!validateStep(n)){showStep(n);return}}
+ const d=cleanData(),meta=computeMeta(d);
+ lastSummary=summaryText(d,meta);
+ const payload={...d,...meta,
+  purpose:[].concat(d.purpose||[]).join(', '),
+  interested_types:[].concat(d.interested_types||[]).join(', '),
+  intake_summary:lastSummary,
+  _subject:'Kapta new intake — '+(d.business_legal_name||d.full_name||'website')+' ('+meta.readiness_band+', score '+meta.fit_score+')',
+  _template:'table',_captcha:'false'};
+ const btn=$('btnSubmit');btn.disabled=true;btn.textContent=T[lang].sending;
+ try{
+  const r=await fetch('https://formsubmit.co/ajax/hello@kaptafunding.com',{
+   method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+   body:JSON.stringify(payload)});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok||String(j.success)==='false')throw new Error('submit failed');
+  localStorage.removeItem(DRAFT_KEY);
+  $('formMain').style.display='none';
+  $('successSummary').textContent=lastSummary;
+  $('successBox').className='successBox on';
+  document.getElementById('contact').scrollIntoView({behavior:'smooth'});
+ }catch(err){
+  btn.disabled=false;btn.textContent=T[lang].btnSubmit;
+  const box=$('formErr');box.className='err on';
+  box.innerHTML='';
+  const p=document.createElement('p');p.textContent=T[lang].failText;box.appendChild(p);
+  const pre=document.createElement('pre');pre.className='summaryPre';pre.textContent=lastSummary;box.appendChild(pre);
+  const a=document.createElement('a');a.className='btn gold';a.textContent=T[lang].btnEmailFallback;
+  a.href='mailto:hello@kaptafunding.com?subject='+encodeURIComponent('Kapta intake — '+(d.business_legal_name||''))+
+   '&body='+encodeURIComponent(lastSummary);
+  box.appendChild(a);
+ }
+});
+$('btnCopy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(lastSummary||$('successSummary').textContent);
+  $('btnCopy').textContent=T[lang].copied}catch(e){}
+};
 function setLang(l){lang=l;localStorage.setItem('kaptaLang',l);document.documentElement.lang=l;
  document.querySelectorAll('[data-i]').forEach(e=>{const v=T[l][e.dataset.i];if(v)e.textContent=v});
- document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));calc()}
+ document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
+ if(!form.preferred_language.value||form.preferred_language.dataset.touched!=='1')form.preferred_language.value=l;
+ estimator();showStep(step)}
+form.preferred_language.addEventListener('change',()=>form.preferred_language.dataset.touched='1');
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
-['amt','total','pay','slow','freq'].forEach(i=>$(i).addEventListener('input',calc));
+restoreDraft();
 setLang(T[lang]?lang:'en');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
