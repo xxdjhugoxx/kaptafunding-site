@@ -593,11 +593,12 @@ form.addEventListener('submit',async e=>{
   purpose:[].concat(d.purpose||[]).join(', '),
   interested_types:[].concat(d.interested_types||[]).join(', '),
   intake_summary:lastSummary,
-  _subject:'Kapta new intake — '+(d.business_legal_name||d.full_name||'website')+' ('+meta.readiness_band+', score '+meta.fit_score+')',
-  _template:'table',_captcha:'false'};
+  access_key:'f7bd87ff-c5fa-447e-8262-ec23d0f97b3f',
+  subject:'Kapta new intake — '+(d.business_legal_name||d.full_name||'website')+' ('+meta.readiness_band+', score '+meta.fit_score+')',
+  from_name:'Kapta Capital Website'};
  const btn=$('btnSubmit');btn.disabled=true;btn.textContent=T[lang].sending;
  try{
-  const r=await fetch('https://formsubmit.co/ajax/hello@kaptafunding.com',{
+  const r=await fetch('https://api.web3forms.com/submit',{
    method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
    body:JSON.stringify(payload)});
   const j=await r.json().catch(()=>({}));
